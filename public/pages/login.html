@@ -401,7 +401,10 @@
 
           <div class="form-group">
             <label class="form-label" for="password">Password</label>
-            
+            <div class="password-wrapper">
+              <input type="password" id="password" class="input-field" placeholder="Your password" onkeydown="if(event.key==='Enter')login()" autocomplete="current-password" />
+              <button class="toggle-pw" onclick="togglePassword()" id="toggle-pw-btn" type="button" aria-label="Show password">👁</button>
+            </div>
             <div class="forgot-link"><a href="/forgot-password">Forgot password?</a></div>
           </div>
         </div>
