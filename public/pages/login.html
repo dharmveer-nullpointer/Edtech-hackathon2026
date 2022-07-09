@@ -504,6 +504,14 @@
     localStorage.removeItem('sb_token');
     localStorage.removeItem('sb_user');
     window.location.href = '/login';
+  }
+
+
+  /* ─── MOBILE BADGE SHOW ─── */
+  function checkMobile() {
+    const badge = document.getElementById('mobile-badge');
+    if (window.innerWidth <= 900) badge.style.display = 'inline-flex';
+    else badge.style.display = 'none';
   }</script>
 </body>
 </html>
