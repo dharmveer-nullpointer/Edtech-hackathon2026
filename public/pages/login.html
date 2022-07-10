@@ -522,6 +522,48 @@
     const btn = document.getElementById('toggle-pw-btn');
     if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; btn.setAttribute('aria-label','Hide password'); }
     else { input.type = 'password'; btn.textContent = '👁'; btn.setAttribute('aria-label','Show password'); }
+  }
+
+  /* ─── LOGIN ─── */
+  async function login() {
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const btn      = document.getElementById('login-btn');
+    const errEl    = document.getElementById('error-box');
+    errEl.style.display = 'none';
+
+    if (!email || !password) {
+      errEl.textContent = '⚠️ Please enter your email and password.';
+      errEl.style.display = 'block'; return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Logging in...';
+
+    try {
+      const res  = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (data.success) {
+        localStorage.setItem('sb_token', data.token);
+        localStorage.setItem('sb_user', JSON.stringify(data.user));
+        const redirect = new URLSearchParams(window.location.search).get('redirect') || '/dashboard';
+        window.location.href = redirect;
+      } else {
+        errEl.textContent = '⚠️ ' + (data.error || 'Login failed. Please check your credentials.');
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Login →';
+      }
+    } catch(e) {
+      errEl.textContent = '⚠️ Cannot connect to server. Make sure the backend is running.';
+      errEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Login →';
+    }
   }</script>
 </body>
 </html>
