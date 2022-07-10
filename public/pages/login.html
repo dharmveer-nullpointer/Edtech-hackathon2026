@@ -512,6 +512,16 @@
     const badge = document.getElementById('mobile-badge');
     if (window.innerWidth <= 900) badge.style.display = 'inline-flex';
     else badge.style.display = 'none';
+  }
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+
+  /* ─── PASSWORD TOGGLE ─── */
+  function togglePassword() {
+    const input = document.getElementById('password');
+    const btn = document.getElementById('toggle-pw-btn');
+    if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; btn.setAttribute('aria-label','Hide password'); }
+    else { input.type = 'password'; btn.textContent = '👁'; btn.setAttribute('aria-label','Show password'); }
   }</script>
 </body>
 </html>
