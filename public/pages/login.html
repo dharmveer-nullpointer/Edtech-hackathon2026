@@ -564,6 +564,14 @@
       btn.disabled = false;
       btn.textContent = 'Login →';
     }
-  }</script>
+  }
+
+  function socialLogin(provider) {
+    window.location.href = `/api/auth/${provider}`;
+  }
+
+  /* ─── AUTO REDIRECT IF ALREADY LOGGED IN ─── */
+  if (localStorage.getItem('sb_token')) window.location.href = '/dashboard';
+</script>
 </body>
 </html>
