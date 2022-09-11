@@ -161,6 +161,11 @@
     .nav-user-name { font-size: 0.82rem; font-weight: 600; color: var(--ink); max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .nav-user-dropdown { position: absolute; top: calc(100% + 10px); right: 0; background: var(--white); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 28px rgba(15,23,42,0.12); min-width: 170px; overflow: hidden; opacity: 0; pointer-events: none; transform: translateY(-6px); transition: all 0.2s; z-index: 300; }
     .nav-user:hover .nav-user-dropdown, .nav-user.open .nav-user-dropdown { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .nav-user-dropdown a, .nav-user-dropdown button { display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1rem; font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); text-decoration: none; background: none; border: none; width: 100%; cursor: pointer; font-family: 'Outfit', sans-serif; transition: background 0.15s; }
+    .nav-user-dropdown a:hover, .nav-user-dropdown button:hover { background: var(--panel); color: var(--ink); }
+    .nav-user-dropdown .dd-divider { height: 1px; background: var(--border); margin: 0.25rem 0; }
+    .nav-user-dropdown .dd-logout { color: var(--red); }
+    .nav-user-dropdown .dd-logout:hover { background: var(--red-light); color: var(--red); }
   </style>
 </head>
 <body>
