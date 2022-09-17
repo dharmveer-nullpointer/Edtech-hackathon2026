@@ -273,7 +273,40 @@
         <h3 style="font-family:'Fraunces',serif; font-weight:700; font-size:1.05rem;">Edit Profile</h3>
       </div>
 
-      
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="edit-name">Full Name</label>
+          <input type="text" id="edit-name" class="input-field" placeholder="e.g. Dharmveer Singh" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-email">Email <span style="color:var(--muted); font-size:0.65rem; text-transform:none; letter-spacing:0;">(read-only)</span></label>
+          <input type="email" id="edit-email" class="input-field" disabled />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-currentRole">Current Role</label>
+          <input type="text" id="edit-currentRole" class="input-field" placeholder="e.g. Student, Software Engineer" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-targetRole">Target Role</label>
+          <input type="text" id="edit-targetRole" class="input-field" placeholder="e.g. ML Engineer, Data Scientist" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-targetSector">Target Sector</label>
+          <select id="edit-targetSector" class="select-field">
+            <option value="">— Select Sector —</option>
+            <option value="AI/ML">AI / Machine Learning</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Green Energy">Green Energy</option>
+            <option value="Cloud">Cloud Computing</option>
+            <option value="Web Dev">Web Development</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-education">Education</label>
+          <input type="text" id="edit-education" class="input-field" placeholder="e.g. B.Tech Computer Science" />
+        </div>
+      </div>
 
       <p id="save-error" style="color:var(--red); font-size:0.82rem; margin-bottom:0.85rem; display:none; background:var(--red-light); padding:0.55rem 0.85rem; border-radius:8px; border:1px solid #FCA5A5;"></p>
 
