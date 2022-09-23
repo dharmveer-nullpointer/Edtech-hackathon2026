@@ -406,6 +406,21 @@
     localStorage.removeItem('sb_token');
     localStorage.removeItem('sb_user');
     window.location.href = '/login';
+  }
+
+
+  /* ─── AUTH GUARD ─── */
+  const token = localStorage.getItem('sb_token');
+  if (!token) window.location.href = '/login?redirect=/profile';
+
+  /* ─── LOAD PROFILE ─── */
+  async function loadProfile() {
+    try {
+      const res  = await fetch('/api/auth/me', { headers: { Authorization: 'Bearer ' + token } });
+      const data = await res.json();
+      if (!data.success) { localStorage.clear(); window.location.href = '/login'; return; }
+      populateUI(data.user);
+    } catch(e) { console.error(e); }
   }</script>
 </body>
 </html>
