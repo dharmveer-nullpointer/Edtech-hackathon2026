@@ -375,6 +375,37 @@
 
   let ty0 = 0;
   drawer.addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
-  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });</script>
+  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });
+
+  /* ─── NAV AUTH STATE ─── */
+  (function() {
+    const token = localStorage.getItem('sb_token');
+    const user  = (() => { try { return JSON.parse(localStorage.getItem('sb_user')); } catch(e) { return null; } })();
+    const authOut = document.getElementById('nav-auth-out');
+    const authIn  = document.getElementById('nav-auth-in');
+    const drawerAnalyze   = document.getElementById('drawer-cta-analyze');
+    const drawerLoggedOut = document.getElementById('drawer-cta-loggedout');
+    if (token && user) {
+      if (authOut) authOut.style.display = 'none';
+      if (authIn)  { authIn.style.display = 'inline-flex'; }
+      const initials = (user.name || 'U').split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+      const avatarEl = document.getElementById('nav-avatar');
+      const nameEl   = document.getElementById('nav-user-name');
+      if (avatarEl) avatarEl.textContent = initials;
+      if (nameEl)   nameEl.textContent   = user.name ? user.name.split(' ')[0] : 'Account';
+      if (drawerAnalyze)   drawerAnalyze.style.display   = 'flex';
+      if (drawerLoggedOut) drawerLoggedOut.style.display  = 'none';
+    } else {
+      if (authOut) authOut.style.display = 'inline-flex';
+      if (authIn)  authIn.style.display  = 'none';
+      if (drawerAnalyze)   drawerAnalyze.style.display   = 'none';
+      if (drawerLoggedOut) drawerLoggedOut.style.display  = 'flex';
+    }
+  })();
+  function navLogout() {
+    localStorage.removeItem('sb_token');
+    localStorage.removeItem('sb_user');
+    window.location.href = '/login';
+  }</script>
 </body>
 </html>
