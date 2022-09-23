@@ -421,6 +421,30 @@
       if (!data.success) { localStorage.clear(); window.location.href = '/login'; return; }
       populateUI(data.user);
     } catch(e) { console.error(e); }
+  }
+
+  function populateUI(u) {
+    const initials = (u.name || 'U').split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+    document.getElementById('avatar-initials').textContent = initials;
+    document.getElementById('display-name').textContent    = u.name || '—';
+    document.getElementById('display-email').textContent   = u.email || '';
+    document.getElementById('member-since').textContent    = u.createdAt
+      ? new Date(u.createdAt).toLocaleDateString('en-IN', { year:'numeric', month:'short' })
+      : '—';
+
+    if (u.targetSector) {
+      const ms = document.getElementById('meta-sector');
+      ms.textContent = u.targetSector;
+      ms.style.display = 'inline-flex';
+    }
+    if (u.targetRole) document.getElementById('meta-role').textContent = '→ ' + u.targetRole;
+
+    document.getElementById('edit-name').value          = u.name || '';
+    document.getElementById('edit-email').value         = u.email || '';
+    document.getElementById('edit-currentRole').value   = u.currentRole || '';
+    document.getElementById('edit-targetRole').value    = u.targetRole || '';
+    document.getElementById('edit-targetSector').value  = u.targetSector || '';
+    document.getElementById('edit-education').value     = u.education?.field || '';
   }</script>
 </body>
 </html>
