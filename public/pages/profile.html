@@ -445,6 +445,47 @@
     document.getElementById('edit-targetRole').value    = u.targetRole || '';
     document.getElementById('edit-targetSector').value  = u.targetSector || '';
     document.getElementById('edit-education').value     = u.education?.field || '';
+  }
+
+  /* ─── SAVE PROFILE ─── */
+  async function saveProfile() {
+    const errEl = document.getElementById('save-error');
+    const btn   = document.getElementById('save-btn');
+    errEl.style.display = 'none';
+
+    const payload = {
+      name:         document.getElementById('edit-name').value.trim(),
+      currentRole:  document.getElementById('edit-currentRole').value.trim(),
+      targetRole:   document.getElementById('edit-targetRole').value.trim(),
+      targetSector: document.getElementById('edit-targetSector').value,
+      education:    { field: document.getElementById('edit-education').value.trim() }
+    };
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Saving...';
+
+    try {
+      const res  = await fetch('/api/auth/profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.success) {
+        localStorage.setItem('sb_user', JSON.stringify(data.user));
+        populateUI(data.user);
+        showToast();
+      } else {
+        errEl.textContent = '⚠️ ' + (data.error || 'Could not save. Please try again.');
+        errEl.style.display = 'block';
+      }
+    } catch(e) {
+      errEl.textContent = '⚠️ Server error. Make sure the backend is running.';
+      errEl.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '💾 Save Changes';
+    }
   }</script>
 </body>
 </html>
