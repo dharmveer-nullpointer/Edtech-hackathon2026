@@ -486,6 +486,13 @@
       btn.disabled = false;
       btn.innerHTML = '💾 Save Changes';
     }
+  }
+
+  /* ─── TOAST ─── */
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
   }</script>
 </body>
 </html>
