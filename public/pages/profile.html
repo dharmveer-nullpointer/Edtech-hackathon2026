@@ -493,6 +493,16 @@
     const t = document.getElementById('toast');
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2800);
-  }</script>
+  }
+
+  /* ─── LOGOUT ─── */
+  function logout() {
+    localStorage.removeItem('sb_token');
+    localStorage.removeItem('sb_user');
+    window.location.href = '/login';
+  }
+
+  loadProfile();
+</script>
 </body>
 </html>
