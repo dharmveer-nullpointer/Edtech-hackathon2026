@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Take You Forward — Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #EBF4FF;
+      --sky-mid: #D4E9FF;
+      --blue: #2563EB;
+      --blue-light: #DBEAFE;
+      --blue-muted: #93C5FD;
+      --green: #059669;
+      --green-light: #D1FAE5;
+      --red: #DC2626;
+      --red-light: #FEE2E2;
+      --amber: #D97706;
+      --amber-light: #FEF3C7;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #94A3B8;
+      --border: #E2EAF4;
+      --white: #FFFFFF;
+      --panel: #F8FAFD;
+      --accent: #0EA5E9;
+      --nav-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo"><span class="logo-dot"></span>Take You Forward</a>
+    
+    
+  </div>
+</nav>
+
+<!-- ─── BACKDROP ─── -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!-- ─── MOBILE BOTTOM DRAWER ─── -->
+<div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer-handle"></div>
+  
+  <div class="nav-carousel-section">
+    <p class="nav-carousel-label">Navigate</p>
+    
+    
+  </div>
+  
+</div>
+
+<!-- ─── PAGE ─── -->
+<div id="page">
+  <div class="page-wrapper">
+
+    <!-- ─── LEFT PANEL ─── -->
+    <div class="left-panel">
+      <div style="position:relative; z-index:1;">
+        <div class="badge badge-blue badge-dot fade-up delay-1" style="margin-bottom:1.1rem;">Create Account</div>
+        <h1 class="fade-up delay-2" style="font-size:clamp(1.9rem,3.5vw,2.7rem); font-weight:900; line-height:0.95; letter-spacing:-0.02em; margin-bottom:0.75rem;">
+          Start your<br><span style="color:var(--blue);">skill journey</span><br>today.
+        </h1>
+        <p class="fade-up delay-3" style="color:var(--ink-soft); font-size:0.9rem; line-height:1.65; max-width:340px;">
+          Free forever. No credit card needed. Get your first gap report in under 2 minutes.
+        </p>
+
+        <div class="step-preview fade-up delay-3" id="step-preview-list">
+          
+          
+          
+        </div>
+
+        <div style="margin-top:2rem; padding:1.1rem 1.25rem; background:var(--blue-light); border-radius:14px; border:1px solid var(--blue-muted);" class="fade-up delay-3">
+          <p style="font-size:0.82rem; color:var(--ink-soft); line-height:1.55;">
+            🔒 <strong>Your data is safe.</strong> We never share your information or use it for advertising. Your profile is used only to personalise your gap analysis.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── RIGHT PANEL ─── -->
+    <div class="right-panel">
+      <div class="signup-box">
+
+        <!-- Header -->
+        <div class="fade-up delay-1" style="margin-bottom:2rem;">
+          <h2 style="font-size:clamp(1.5rem,3.5vw,1.9rem); font-weight:900; letter-spacing:-0.02em; line-height:1.05; margin-bottom:0.4rem;">Create your free account</h2>
+          <p style="color:var(--muted); font-size:0.88rem;">Already have one? <a href="/login" style="color:var(--blue); font-weight:600; text-decoration:none;">Login →</a></p>
+        </div>
+
+        <!-- ─── STEP INDICATOR ─── -->
+        <div class="fade-up delay-2" style="margin-bottom:2rem;">
+          <div style="display:flex; align-items:center; justify-content:center; gap:0;">
+            <div class="step-dot active" id="step1-dot">1</div>
+            <div class="step-connector" id="conn1"></div>
+            <div class="step-dot inactive" id="step2-dot">2</div>
+            <div class="step-connector" id="conn2"></div>
+            <div class="step-dot inactive" id="step3-dot">3</div>
+          </div>
+          
+        </div>
+
+        <!-- ══ STEP 1: Account ══ -->
+        <div id="step1" class="form-card fade-up delay-2">
+          <h3 style="font-family:'Fraunces',serif; font-weight:700; font-size:1rem; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem;"><span>👤</span> Account Details</h3>
+
+          <div class="form-group">
+            <label class="form-label" for="name">Full Name <span style="color:var(--red);">*</span></label>
+            <input type="text" id="name" class="input-field" placeholder="e.g. Dharmveer Singh" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address <span style="color:var(--red);">*</span></label>
+            <input type="email" id="email" class="input-field" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password <span style="color:var(--red);">*</span> <span style="color:var(--muted); font-size:0.65rem; text-transform:none; letter-spacing:0;">(min 6 chars)</span></label>
+            <div style="position:relative;">
+              <input type="password" id="password" class="input-field" placeholder="Create a strong password" style="padding-right:3rem;" autocomplete="new-password" />
+              
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirm-password">Confirm Password <span style="color:var(--red);">*</span></label>
+            <div style="position:relative;">
+              <input type="password" id="confirm-password" class="input-field" placeholder="Repeat your password" style="padding-right:3rem;" autocomplete="new-password" />
+              
+            </div>
+          </div>
+
+          <div class="error-box" id="err1"></div>
+          <button onclick="goStep2()" class="btn-primary-lg" style="margin-top:1.25rem;">Continue to Profile →</button>
+        </div>
+
+        <!-- ══ STEP 2: Profile ══ -->
+        
+
+        <!-- ══ STEP 3: Confirm ══ -->
+        
+
+        <!-- ══ SUCCESS ══ -->
+        
+
+        <p style="text-align:center; color:var(--muted); font-size:0.73rem; margin-top:1.25rem; line-height:1.5;">
+          By signing up you agree to use this platform for educational purposes only.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  /* ─── DRAWER ─── */
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('mobileDrawer');
+  const backdrop  = document.getElementById('navBackdrop');
+  const closeBtn  = document.getElementById('drawerClose');
+  const carousel  = document.getElementById('navCarousel');
+  const dots      = document.querySelectorAll('#carouselDots span');
+
+  const openDrawer  = () => { drawer.classList.add('open'); backdrop.classList.add('open'); hamburger.classList.add('open'); hamburger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; };
+  const closeDrawer = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; };
+
+  hamburger.addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());</script>
+</body>
+</html>
