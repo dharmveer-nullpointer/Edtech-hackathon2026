@@ -158,6 +158,8 @@
     .step-preview-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 1.1rem; background: var(--white); border: 1px solid var(--border); border-radius: 14px; transition: all 0.2s; }
     .step-preview-item.active-step { border-color: var(--blue-muted); box-shadow: 0 4px 16px rgba(37,99,235,0.1); }
     .step-preview-num { width: 32px; height: 32px; border-radius: 50%; background: var(--blue-light); color: var(--blue); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-weight: 900; font-size: 0.85rem; flex-shrink: 0; }
+    .step-preview-item.active-step .step-preview-num { background: var(--blue); color: #fff; }
+    .step-preview-item.done-step .step-preview-num { background: var(--green-light); color: var(--green); }
   </style>
 </head>
 <body>
