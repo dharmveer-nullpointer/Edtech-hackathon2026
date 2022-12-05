@@ -165,6 +165,10 @@
 
     /* ─── RIGHT PANEL ─── */
     .right-panel { background: var(--white); padding: 3.5rem 3rem; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+    .signup-box { max-width: 440px; width: 100%; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) { .nav-links { display: none; } .hamburger { display: flex; } .page-wrapper { grid-template-columns: 1fr; } .left-panel { display: none; } .right-panel { padding: 2.5rem 1.5rem; min-height: calc(100vh - var(--nav-h)); align-items: center; } .signup-box { max-width: 100%; } }
   </style>
 </head>
 <body>
