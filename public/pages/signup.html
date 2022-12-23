@@ -354,7 +354,40 @@
         </div>
 
         <!-- ══ STEP 2: Profile ══ -->
-        
+        <div id="step2" style="display:none;" class="form-card">
+          <h3 style="font-family:'Fraunces',serif; font-weight:700; font-size:1rem; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem;"><span>🎯</span> Your Profile</h3>
+
+          <div class="form-group">
+            <label class="form-label" for="currentRole">Current Role</label>
+            <input type="text" id="currentRole" class="input-field" placeholder="e.g. Student, Software Engineer" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="targetRole">Target Role</label>
+            <input type="text" id="targetRole" class="input-field" placeholder="e.g. ML Engineer, Data Scientist" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="targetSector">Target Sector</label>
+            <select id="targetSector" class="select-field">
+              <option value="">— Select your target sector —</option>
+              <option value="AI/ML">AI / Machine Learning</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Green Energy">Green Energy</option>
+              <option value="Cloud">Cloud Computing</option>
+              <option value="Web Dev">Web Development</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="education">Education</label>
+            <input type="text" id="education" class="input-field" placeholder="e.g. B.Tech Computer Science, 2024" />
+          </div>
+
+          <div class="error-box" id="err2"></div>
+          <div style="display:flex; gap:0.75rem; margin-top:1.25rem;">
+            <button onclick="goStep1Back()" class="btn-outline">← Back</button>
+            <button onclick="goStep3()" class="btn-primary-lg">Review & Confirm →</button>
+          </div>
+        </div>
 
         <!-- ══ STEP 3: Confirm ══ -->
         
