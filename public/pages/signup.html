@@ -390,7 +390,17 @@
         </div>
 
         <!-- ══ STEP 3: Confirm ══ -->
-        
+        <div id="step3" style="display:none;" class="form-card">
+          <h3 style="font-family:'Fraunces',serif; font-weight:700; font-size:1rem; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem;"><span>✅</span> Confirm & Create Account</h3>
+
+          <div style="background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
+            <div class="summary-grid" id="summary"></div>
+          </div>
+
+          <div class="error-box" id="err3"></div>
+          <button id="submit-btn" onclick="submitSignup()" class="btn-primary-lg" style="margin-bottom:0.75rem;">🚀 Create My Account</button>
+          <button onclick="goStep2Back()" class="btn-outline" style="width:100%;">← Edit Profile</button>
+        </div>
 
         <!-- ══ SUCCESS ══ -->
         
