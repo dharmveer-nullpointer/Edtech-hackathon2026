@@ -480,6 +480,15 @@
     localStorage.removeItem('sb_token');
     localStorage.removeItem('sb_user');
     window.location.href = '/login';
+  }
+
+
+  /* ─── PASSWORD TOGGLE ─── */
+  function togglePw(inputId, btnId) {
+    const inp = document.getElementById(inputId);
+    const btn = document.getElementById(btnId);
+    if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+    else { inp.type = 'password'; btn.textContent = '👁'; }
   }</script>
 </body>
 </html>
