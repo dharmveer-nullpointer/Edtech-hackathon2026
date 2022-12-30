@@ -489,6 +489,30 @@
     const btn = document.getElementById(btnId);
     if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
     else { inp.type = 'password'; btn.textContent = '👁'; }
+  }
+
+  /* ─── STEP HELPERS ─── */
+  function setStepUI(step) {
+    // Dots
+    const states = { 1: ['active','inactive','inactive'], 2: ['done','active','inactive'], 3: ['done','done','active'] };
+    const s = states[step];
+    ['step1-dot','step2-dot','step3-dot'].forEach((id,i) => {
+      document.getElementById(id).className = 'step-dot ' + s[i];
+    });
+    // Connectors
+    document.getElementById('conn1').className = 'step-connector' + (step > 1 ? ' done' : '');
+    document.getElementById('conn2').className = 'step-connector' + (step > 2 ? ' done' : '');
+    // Labels
+    const lblStates = { 1: ['active','',''], 2: ['done','active',''], 3: ['done','done','active'] };
+    const ls = lblStates[step];
+    ['lbl1','lbl2','lbl3'].forEach((id,i) => { document.getElementById(id).className = 'step-lbl ' + ls[i]; });
+    // Left panel previews
+    ['prev1','prev2','prev3'].forEach((id,i) => {
+      const el = document.getElementById(id);
+      el.className = 'step-preview-item';
+      if (i + 1 === step) el.classList.add('active-step');
+      else if (i + 1 < step) el.classList.add('done-step');
+    });
   }</script>
 </body>
 </html>
