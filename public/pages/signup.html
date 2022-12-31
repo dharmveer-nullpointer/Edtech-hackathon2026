@@ -513,6 +513,9 @@
       if (i + 1 === step) el.classList.add('active-step');
       else if (i + 1 < step) el.classList.add('done-step');
     });
-  }</script>
+  }
+
+  function showErr(id, msg) { const el = document.getElementById(id); el.textContent = '⚠️ ' + msg; el.style.display = 'block'; }
+  function hideErr(id) { document.getElementById(id).style.display = 'none'; }</script>
 </body>
 </html>
