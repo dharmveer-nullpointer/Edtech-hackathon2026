@@ -516,6 +516,23 @@
   }
 
   function showErr(id, msg) { const el = document.getElementById(id); el.textContent = '⚠️ ' + msg; el.style.display = 'block'; }
-  function hideErr(id) { document.getElementById(id).style.display = 'none'; }</script>
+  function hideErr(id) { document.getElementById(id).style.display = 'none'; }
+
+  /* ─── STEP 1 → 2 ─── */
+  function goStep2() {
+    hideErr('err1');
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const pass    = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm-password').value;
+    if (!name)                           return showErr('err1', 'Please enter your full name.');
+    if (!email || !email.includes('@'))  return showErr('err1', 'Please enter a valid email address.');
+    if (pass.length < 6)                 return showErr('err1', 'Password must be at least 6 characters.');
+    if (pass !== confirm)                return showErr('err1', 'Passwords do not match.');
+    document.getElementById('step1').style.display = 'none';
+    document.getElementById('step2').style.display = 'block';
+    setStepUI(2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }</script>
 </body>
 </html>
