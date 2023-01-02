@@ -533,6 +533,14 @@
     document.getElementById('step2').style.display = 'block';
     setStepUI(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ─── STEP 2 → 1 ─── */
+  function goStep1Back() {
+    document.getElementById('step2').style.display = 'none';
+    document.getElementById('step1').style.display = 'block';
+    setStepUI(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }</script>
 </body>
 </html>
