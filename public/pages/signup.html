@@ -541,6 +541,27 @@
     document.getElementById('step1').style.display = 'block';
     setStepUI(1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ─── STEP 2 → 3 ─── */
+  function goStep3() {
+    hideErr('err2');
+    document.getElementById('step2').style.display = 'none';
+    document.getElementById('step3').style.display = 'block';
+    setStepUI(3);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Populate summary
+    const fields = [
+      ['Name',         document.getElementById('name').value.trim()],
+      ['Email',        document.getElementById('email').value.trim()],
+      ['Current Role', document.getElementById('currentRole').value.trim() || '—'],
+      ['Target Role',  document.getElementById('targetRole').value.trim() || '—'],
+      ['Sector',       document.getElementById('targetSector').value || '—'],
+      ['Education',    document.getElementById('education').value.trim() || '—'],
+    ];
+    document.getElementById('summary').innerHTML = fields.map(([k,v]) =>
+      `<span class="summary-key">${k}</span><span class="summary-val">${v}</span>`
+    ).join('');
   }</script>
 </body>
 </html>
