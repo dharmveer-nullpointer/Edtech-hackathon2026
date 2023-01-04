@@ -562,6 +562,14 @@
     document.getElementById('summary').innerHTML = fields.map(([k,v]) =>
       `<span class="summary-key">${k}</span><span class="summary-val">${v}</span>`
     ).join('');
+  }
+
+  /* ─── STEP 3 → 2 ─── */
+  function goStep2Back() {
+    document.getElementById('step3').style.display = 'none';
+    document.getElementById('step2').style.display = 'block';
+    setStepUI(2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }</script>
 </body>
 </html>
