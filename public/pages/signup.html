@@ -570,6 +570,49 @@
     document.getElementById('step2').style.display = 'block';
     setStepUI(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ─── SUBMIT ─── */
+  async function submitSignup() {
+    hideErr('err3');
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Creating account...';
+
+    const payload = {
+      name:         document.getElementById('name').value.trim(),
+      email:        document.getElementById('email').value.trim(),
+      password:     document.getElementById('password').value,
+      currentRole:  document.getElementById('currentRole').value.trim(),
+      targetRole:   document.getElementById('targetRole').value.trim(),
+      targetSector: document.getElementById('targetSector').value,
+      education:    { field: document.getElementById('education').value.trim() }
+    };
+
+    try {
+      const res  = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.success) {
+        localStorage.setItem('sb_token', data.token);
+        localStorage.setItem('sb_user',  JSON.stringify(data.user));
+        document.getElementById('step3').style.display   = 'none';
+        document.getElementById('success').style.display = 'block';
+        setTimeout(() => { document.getElementById('redirect-bar').style.width = '100%'; }, 80);
+        setTimeout(() => { window.location.href = '/dashboard'; }, 3200);
+      } else {
+        showErr('err3', data.error || 'Something went wrong. Please try again.');
+        btn.disabled = false;
+        btn.innerHTML = '🚀 Create My Account';
+      }
+    } catch(e) {
+      showErr('err3', 'Server error. Make sure the backend is running.');
+      btn.disabled = false;
+      btn.innerHTML = '🚀 Create My Account';
+    }
   }</script>
 </body>
 </html>
