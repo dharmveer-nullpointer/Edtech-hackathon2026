@@ -613,6 +613,17 @@
       btn.disabled = false;
       btn.innerHTML = '🚀 Create My Account';
     }
-  }</script>
+  }
+
+  /* ─── Enter key on step 1 ─── */
+  document.addEventListener('DOMContentLoaded', () => {
+    ['name','email','password','confirm-password'].forEach(id => {
+      document.getElementById(id)?.addEventListener('keydown', e => { if (e.key === 'Enter') goStep2(); });
+    });
+  });
+
+  /* ─── Already logged in ─── */
+  if (localStorage.getItem('sb_token')) window.location.href = '/dashboard';
+</script>
 </body>
 </html>
