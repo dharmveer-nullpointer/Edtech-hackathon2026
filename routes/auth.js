@@ -16,3 +16,33 @@ function authMiddleware(req, res, next) {
     res.status(401).json({ success: false, error: 'Session expired. Please login again.' });
   }
 }
+
+// ── POST /api/auth/register ───────────────────────────────────────────────
+router.post('/register', async (req, res) => {
+  try {
+    const { name, email, password, currentRole, targetSector } = req.body;
+
+    if (!name || !email || !password)
+      return res.status(400).json({ success: false, error: 'Name, email and password are required.' });
+
+    if (password.length < 6)
+      return res.status(400).json({ success: false, error: 'Password must be at least 6 characters.' });
+
+    const exists = await User.findOne({ email: email.toLowerCase() });
+    if (exists)
+      return res.status(400).json({ success: false, error: 'Email already registered. Please login.' });
+
+    const user = await User.create({ name, email, password, currentRole: currentRole || '', targetSector: targetSector || '' });
+
+    const token = jwt.sign({ id: user._id, email: user.email, name: user.name }, SECRET, { expiresIn: '7d' });
+
+    res.status(201).json({
+      success: true,
+      message: 'Account created successfully!',
+      token,
+      user: user.toJSON()
+    });
+  } catch(err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
