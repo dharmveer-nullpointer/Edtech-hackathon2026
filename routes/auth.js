@@ -46,3 +46,34 @@ router.post('/register', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// ── POST /api/auth/login ──────────────────────────────────────────────────
+router.post('/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password)
+      return res.status(400).json({ success: false, error: 'Email and password are required.' });
+
+    const user = await User.findOne({ email: email.toLowerCase() });
+    if (!user)
+      return res.status(400).json({ success: false, error: 'No account found with this email.' });
+
+    const match = await user.comparePassword(password);
+    if (!match)
+      return res.status(400).json({ success: false, error: 'Incorrect password.' });
+
+    user.lastLogin = new Date();
+    await user.save();
+
+    const token = jwt.sign({ id: user._id, email: user.email, name: user.name }, SECRET, { expiresIn: '7d' });
+
+    res.json({
+      success: true,
+      message: 'Login successful!',
+      token,
+      user: user.toJSON()
+    });
+  } catch(err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
