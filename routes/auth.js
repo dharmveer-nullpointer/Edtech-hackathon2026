@@ -88,3 +88,18 @@ router.get('/me', authMiddleware, async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// ── PUT /api/auth/profile — update profile ────────────────────────────────
+router.put('/profile', authMiddleware, async (req, res) => {
+  try {
+    const { name, currentRole, targetRole, targetSector, currentSkills, education } = req.body;
+    const user = await User.findByIdAndUpdate(
+      req.user.id,
+      { name, currentRole, targetRole, targetSector, currentSkills, education },
+      { new: true }
+    );
+    res.json({ success: true, user: user.toJSON() });
+  } catch(err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
