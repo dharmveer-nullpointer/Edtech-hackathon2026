@@ -77,3 +77,14 @@ router.post('/login', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// ── GET /api/auth/me — get logged in user profile ─────────────────────────
+router.get('/me', authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ success: false, error: 'User not found' });
+    res.json({ success: true, user: user.toJSON() });
+  } catch(err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
