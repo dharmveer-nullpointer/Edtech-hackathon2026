@@ -103,3 +103,10 @@ router.put('/profile', authMiddleware, async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// ── POST /api/auth/logout ─────────────────────────────────────────────────
+router.post('/logout', (req, res) => {
+  res.json({ success: true, message: 'Logged out.' });
+});
+
+module.exports = { router, authMiddleware };
