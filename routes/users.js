@@ -20,3 +20,13 @@ router.get('/:id', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+router.post('/', async (req, res) => {
+  try {
+    const user = new User(req.body);
+    await user.save();
+    res.status(201).json({ success: true, data: user });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
