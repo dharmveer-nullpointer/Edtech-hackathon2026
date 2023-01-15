@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Take You Forward — Live Market Feed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --sky: #EBF4FF;
+      --sky-mid: #D4E9FF;
+      --blue: #2563EB;
+      --blue-light: #DBEAFE;
+      --blue-muted: #93C5FD;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #94A3B8;
+      --border: #E2EAF4;
+      --white: #FFFFFF;
+      --panel: #F8FAFD;
+      --accent: #0EA5E9;
+      --green: #10B981;
+      --green-light: #D1FAE5;
+      --orange: #F59E0B;
+      --orange-light: #FEF3C7;
+      --red: #EF4444;
+      --red-light: #FEE2E2;
+      --nav-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo"><span class="logo-dot"></span>Take You Forward</a>
+    
+    
+  </div>
+</nav>
+
+<!-- ─── BACKDROP ─── -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!-- ─── MOBILE BOTTOM DRAWER ─── -->
+<div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer-handle"></div>
+  
+  <div class="nav-carousel-section">
+    <p class="nav-carousel-label">Navigate</p>
+    
+    
+  </div>
+  <div class="drawer-cta">
+    <a href="/analyze"><span>Start Free Analysis</span><span>→</span></a>
+  </div>
+</div>
+
+<!-- ─── PAGE ─── -->
+<div id="page">
+
+  <!-- TICKER -->
+  <div style="margin-top:var(--nav-h);" class="ticker">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="section" style="padding-top:4rem; padding-bottom:2rem;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:2rem;" class="fetch-header">
+      <div style="max-width:600px;">
+        <div class="badge badge-blue badge-dot fade-up delay-1" style="margin-bottom:1.25rem;">Live Market Intelligence</div>
+        <h1 class="fade-up delay-2" style="font-size:clamp(2rem,5vw,3.5rem); font-weight:900; line-height:0.93; letter-spacing:-0.02em; margin-bottom:1.1rem;">
+          Real-Time<br>Skill Market<br><span style="color:var(--blue);">Feed.</span>
+        </h1>
+        <p class="fade-up delay-3" style="color:var(--ink-soft); font-size:clamp(0.88rem,2vw,1rem); line-height:1.7; max-width:460px;">
+          Pulls live job data from Remotive, Adzuna, JSearch and Google Trends. Auto-updates skill demand scores in your database.
+        </p>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.75rem;" class="fade-up delay-3">
+        <div id="last-fetch-time" style="color:var(--muted); font-size:0.8rem;"></div>
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA SOURCES -->
+  <div class="panel-section">
+    <div class="panel-inner" style="padding-top:3rem; padding-bottom:3rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.75rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <div class="badge badge-outline" style="margin-bottom:0.75rem;">Data Sources</div>
+          <h2 style="font-size:clamp(1.4rem,3vw,1.9rem); font-weight:900; line-height:1.1;">📡 Connected Sources</h2>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- CONSOLE + LAST RESULTS -->
+  <div class="section" style="padding-top:3.5rem; padding-bottom:2rem;">
+    <div style="margin-bottom:2.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <div>
+          <div class="badge badge-outline" style="margin-bottom:0.75rem;">Fetch Console</div>
+          <h2 style="font-size:clamp(1.3rem,3vw,1.8rem); font-weight:900;">🖥️ Activity Log</h2>
+        </div>
+        <button onclick="clearLog()" class="btn-outline" style="padding:0.5rem 1rem; font-size:0.82rem;">Clear</button>
+      </div>
+      
+    </div>
+
+    <div id="fetch-results" style="display:none; margin-bottom:2.5rem;">
+      <div class="badge badge-outline" style="margin-bottom:1rem;">Last Fetch</div>
+      <h2 style="font-size:clamp(1.3rem,3vw,1.8rem); font-weight:900; margin-bottom:1.5rem;">📊 Fetch Results</h2>
+      
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem;" id="source-breakdown"></div>
+    </div>
+  </div>
+
+  <!-- TRENDING SKILLS -->
+  <div class="panel-section">
+    <div class="panel-inner">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <div class="badge badge-blue badge-dot" style="margin-bottom:0.75rem;">Live Data</div>
+          <h2 style="font-size:clamp(1.4rem,3vw,2rem); font-weight:900; line-height:1.1;">🔥 Trending Skills<br><span style="color:var(--blue);">Right Now</span></h2>
+        </div>
+        <div class="live-pill">
+          <span class="live-dot pulse"></span> Live
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="section" style="padding-top:3.5rem;">
+    <div style="background:linear-gradient(135deg,var(--blue) 0%,#0284C7 100%); border-radius:22px; padding:3.25rem 2.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.75rem; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:-80px; right:-80px; width:260px; height:260px; background:rgba(255,255,255,0.07); border-radius:50%; pointer-events:none;"></div>
+      <div style="position:relative; z-index:1;">
+        <h2 style="font-size:clamp(1.7rem,4vw,2.3rem); font-weight:900; color:#fff; line-height:1; margin-bottom:0.55rem;">See How You<br>Stack Up?</h2>
+        <p style="color:rgba(255,255,255,0.75); font-size:0.92rem;">Get your personalized skill gap report in 60 seconds.</p>
+      </div>
+      <a href="/analyze" style="position:relative;z-index:1; background:#fff; color:var(--blue); font-family:'Outfit',sans-serif; font-weight:700; padding:0.85rem 1.6rem; border-radius:10px; text-decoration:none; font-size:0.9rem; transition:all 0.2s; white-space:nowrap; display:inline-flex; align-items:center;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        Start Free Analysis →
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  
+</div>
+
+<script>
+  /* ─── DRAWER ─── */
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('mobileDrawer');
+  const backdrop  = document.getElementById('navBackdrop');
+  const closeBtn  = document.getElementById('drawerClose');
+  const carousel  = document.getElementById('navCarousel');
+  const dots      = document.querySelectorAll('#carouselDots span');
+
+  function openDrawer() {
+    drawer.classList.add('open'); backdrop.classList.add('open');
+    hamburger.classList.add('open'); hamburger.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }</script>
+</body>
+</html>
