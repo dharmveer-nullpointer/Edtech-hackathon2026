@@ -41,6 +41,8 @@
     .ticker-inner { display: flex; gap: 3rem; animation: ticker 180s linear infinite; white-space: nowrap; padding: 0.6rem 0; width: max-content; }
     @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .ticker-item { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ticker-item .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); display: inline-block; flex-shrink: 0; }
+    .ticker-item .dot-green { background: var(--green); }
   </style>
 </head>
 <body>
