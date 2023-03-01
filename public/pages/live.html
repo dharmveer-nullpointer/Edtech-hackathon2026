@@ -118,6 +118,11 @@
     .delay-1 { animation-delay: 0.1s; opacity: 0; }
     .delay-2 { animation-delay: 0.25s; opacity: 0; }
     .delay-3 { animation-delay: 0.4s; opacity: 0; }
+
+    @keyframes pulse { 0%,100%{opacity:1;}50%{opacity:0.35;} }
+    .pulse { animation: pulse 1.8s ease infinite; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
