@@ -137,6 +137,12 @@
     .source-status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .dot-green { background: var(--green); box-shadow: 0 0 6px rgba(16,185,129,0.5); }
     .dot-orange { background: var(--orange); }
+
+    /* ─── CONSOLE ─── */
+    .console-box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; font-family: 'Outfit', monospace; font-size: 0.78rem; padding: 1rem 1.1rem; height: 240px; overflow-y: auto; line-height: 1.7; scroll-behavior: smooth; }
+    .console-box::-webkit-scrollbar { width: 4px; }
+    .console-box::-webkit-scrollbar-track { background: transparent; }
+    .console-box::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
   </style>
 </head>
 <body>
