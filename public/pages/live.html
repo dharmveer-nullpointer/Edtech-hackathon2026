@@ -167,6 +167,24 @@
     /* ─── PANEL SECTION ─── */
     .panel-section { background: var(--panel); width: 100%; }
     .panel-inner { max-width: 1300px; margin: 0 auto; padding: 5rem 1.25rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) { .nav-links { display: none; } .hamburger { display: flex; } }
+    @media (max-width: 700px) { .stat-grid { grid-template-columns: repeat(2,1fr); } .source-grid { grid-template-columns: 1fr 1fr !important; } .skill-growth { display: none; } }
+    @media (max-width: 600px) {
+      :root { --nav-h: 54px; }
+      .section { padding: 2.75rem 1rem; }
+      .panel-inner { padding: 2.75rem 1rem; }
+      .stat-grid { border-radius: 14px; }
+      .stat-cell { padding: 1.25rem 0.75rem; }
+      .source-grid { grid-template-columns: 1fr !important; }
+      .skill-row { flex-wrap: wrap; row-gap: 0.4rem; }
+      .skill-name { order: 1; width: 100%; flex: none; }
+      .skill-bar-track { order: 3; flex: 1; }
+      .skill-score { order: 4; }
+      .fetch-header { flex-direction: column; align-items: flex-start !important; }
+    }
+    @media (max-width: 400px) { .nav-card { flex: 0 0 48vw; } }
   </style>
 </head>
 <body>
