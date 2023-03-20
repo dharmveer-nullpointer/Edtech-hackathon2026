@@ -339,7 +339,24 @@
     <div id="fetch-results" style="display:none; margin-bottom:2.5rem;">
       <div class="badge badge-outline" style="margin-bottom:1rem;">Last Fetch</div>
       <h2 style="font-size:clamp(1.3rem,3vw,1.8rem); font-weight:900; margin-bottom:1.5rem;">📊 Fetch Results</h2>
-      
+      <div class="stat-grid" style="margin-bottom:1.25rem;">
+        <div class="stat-cell">
+          <div class="big-number" id="stat-jobs">—</div>
+          <div style="color:var(--muted); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:0.45rem; font-weight:600;">Jobs Fetched</div>
+        </div>
+        <div class="stat-cell">
+          <div class="big-number" id="stat-skills">—</div>
+          <div style="color:var(--muted); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:0.45rem; font-weight:600;">Unique Skills</div>
+        </div>
+        <div class="stat-cell">
+          <div class="big-number" id="stat-updated">—</div>
+          <div style="color:var(--muted); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:0.45rem; font-weight:600;">DB Updated</div>
+        </div>
+        <div class="stat-cell">
+          <div class="big-number" id="stat-time">—</div>
+          <div style="color:var(--muted); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:0.45rem; font-weight:600;">Time Taken</div>
+        </div>
+      </div>
       <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem;" id="source-breakdown"></div>
     </div>
   </div>
