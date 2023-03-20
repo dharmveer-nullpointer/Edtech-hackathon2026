@@ -279,7 +279,44 @@
           <h2 style="font-size:clamp(1.4rem,3vw,1.9rem); font-weight:900; line-height:1.1;">📡 Connected Sources</h2>
         </div>
       </div>
-      
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:0.9rem;" class="source-grid">
+        <div class="source-card live">
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.6rem;">
+            <span class="source-status-dot dot-green"></span>
+            <span style="font-weight:700; font-size:0.92rem;">Remotive Jobs API</span>
+            <span class="badge badge-green" style="margin-left:auto;">Free</span>
+          </div>
+          <p style="color:var(--muted); font-size:0.8rem; line-height:1.55; margin-bottom:0.6rem;">Real remote job listings. No API key needed. Works immediately out of the box.</p>
+          <div style="font-size:0.75rem; color:var(--green); font-weight:600;">✓ Ready — no setup needed</div>
+        </div>
+        <div class="source-card needs-key">
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.6rem;">
+            <span class="source-status-dot dot-orange"></span>
+            <span style="font-weight:700; font-size:0.92rem;">Adzuna Jobs API</span>
+            <span class="badge badge-orange" style="margin-left:auto;">100/day</span>
+          </div>
+          <p style="color:var(--muted); font-size:0.8rem; line-height:1.55; margin-bottom:0.6rem;">India + global job listings. Add ADZUNA_APP_ID + ADZUNA_APP_KEY to your .env file.</p>
+          <a href="https://developer.adzuna.com/" target="_blank" style="font-size:0.75rem; color:var(--blue); text-decoration:none; font-weight:600;">Get free key →</a>
+        </div>
+        <div class="source-card needs-key">
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.6rem;">
+            <span class="source-status-dot dot-orange"></span>
+            <span style="font-weight:700; font-size:0.92rem;">JSearch (LinkedIn + Indeed)</span>
+            <span class="badge badge-orange" style="margin-left:auto;">500/mo</span>
+          </div>
+          <p style="color:var(--muted); font-size:0.8rem; line-height:1.55; margin-bottom:0.6rem;">Real LinkedIn & Indeed data via RapidAPI. Add RAPIDAPI_KEY to your .env file.</p>
+          <a href="https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch" target="_blank" style="font-size:0.75rem; color:var(--blue); text-decoration:none; font-weight:600;">Get free key →</a>
+        </div>
+        <div class="source-card needs-key">
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.6rem;">
+            <span class="source-status-dot dot-orange"></span>
+            <span style="font-weight:700; font-size:0.92rem;">SerpAPI Google Trends</span>
+            <span class="badge badge-orange" style="margin-left:auto;">100/mo</span>
+          </div>
+          <p style="color:var(--muted); font-size:0.8rem; line-height:1.55; margin-bottom:0.6rem;">Real Google Trends interest scores for skill keywords. Add SERPAPI_KEY to .env.</p>
+          <a href="https://serpapi.com/" target="_blank" style="font-size:0.75rem; color:var(--blue); text-decoration:none; font-weight:600;">Get free key →</a>
+        </div>
+      </div>
     </div>
   </div>
 
