@@ -432,6 +432,11 @@
     const w = card.offsetWidth + 8;
     const idx = Math.min(Math.round(carousel.scrollLeft / w), dots.length - 1);
     dots.forEach((d,i) => d.classList.toggle('active', i === idx));
-  }, { passive: true });</script>
+  }, { passive: true });
+
+  /* ─── SWIPE TO CLOSE ─── */
+  let ty0 = 0;
+  drawer.addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
+  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });</script>
 </body>
 </html>
