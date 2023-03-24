@@ -451,6 +451,25 @@
       const items = demo.map(n => `<span class="ticker-item"><span class="dot"></span>${n} — Live</span>`).join('');
       document.getElementById('ticker').innerHTML = items + items;
     }
+  }
+
+  /* ─── FETCH TRIGGER ─── */
+  async function triggerFetch() {
+    setFetchingUI(true);
+    addLog('⚡ Starting live fetch…', 'info');
+    addLog('📡 Connecting to Remotive (free, no key)…', 'muted');
+    addLog('📡 Checking Adzuna key…', 'muted');
+    addLog('📡 Checking JSearch/RapidAPI key…', 'muted');
+    addLog('📡 Checking SerpAPI Google Trends key…', 'muted');
+    try {
+      const res = await fetch('/api/fetch/run', { method: 'POST' });
+      const data = await res.json();
+      if (data.success) addLog('✅ Fetch job running. Waiting for results…', 'ok');
+      else addLog('❌ ' + data.error, 'error');
+    } catch(e) {
+      addLog('❌ Server error: ' + e.message, 'error');
+      setFetchingUI(false);
+    }
   }</script>
 </body>
 </html>
