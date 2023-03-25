@@ -470,6 +470,13 @@
       addLog('❌ Server error: ' + e.message, 'error');
       setFetchingUI(false);
     }
+  }
+
+  function setFetchingUI(fetching) {
+    const btn = document.getElementById('fetch-btn');
+    btn.disabled = fetching;
+    btn.textContent = fetching ? '⏳ Fetching…' : '⚡ Fetch Live Data Now';
+    document.getElementById('fetch-status').style.display = fetching ? 'flex' : 'none';
   }</script>
 </body>
 </html>
