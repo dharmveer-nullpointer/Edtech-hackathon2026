@@ -477,6 +477,28 @@
     btn.disabled = fetching;
     btn.textContent = fetching ? '⏳ Fetching…' : '⚡ Fetch Live Data Now';
     document.getElementById('fetch-status').style.display = fetching ? 'flex' : 'none';
+  }
+
+  function showFetchResults(result) {
+    if (!result?.success) return;
+    document.getElementById('fetch-results').style.display = 'block';
+    document.getElementById('stat-jobs').textContent    = result.db?.jobsSaved || '—';
+    document.getElementById('stat-skills').textContent  = result.db?.uniqueSkills || '—';
+    document.getElementById('stat-updated').textContent = (result.db?.updated||0) + (result.db?.created||0);
+    document.getElementById('stat-time').textContent    = result.elapsed || '—';
+    const sources = [
+      { name:'Remotive',      count:result.sources?.remotive||0,     color:'var(--green)' },
+      { name:'Adzuna',        count:result.sources?.adzuna||0,        color:'var(--orange)' },
+      { name:'JSearch',       count:result.sources?.jsearch||0,       color:'var(--blue)' },
+      { name:'Google Trends', count:result.sources?.googleTrends||0,  color:'var(--accent)' },
+    ];
+    document.getElementById('source-breakdown').innerHTML = sources.map(s => `
+      <div style="background:var(--white); border:1.5px solid ${s.count>0?s.color:'var(--border)'}; border-radius:12px; padding:1.1rem; text-align:center; opacity:${s.count>0?1:0.5};">
+        <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:${s.color}; margin-bottom:0.3rem; font-weight:700;">${s.name}</div>
+        <div style="font-family:'Fraunces',serif; font-size:1.6rem; font-weight:900; color:var(--ink);">${s.count>0?s.count:'—'}</div>
+        <div style="color:var(--muted); font-size:0.7rem; margin-top:0.2rem;">${s.count>0?'records':'no key'}</div>
+      </div>`).join('');
+    if (result.logs) result.logs.forEach(l => addLog(l.msg, l.type));
   }</script>
 </body>
 </html>
