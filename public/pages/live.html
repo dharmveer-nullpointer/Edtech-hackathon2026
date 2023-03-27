@@ -499,6 +499,18 @@
         <div style="color:var(--muted); font-size:0.7rem; margin-top:0.2rem;">${s.count>0?'records':'no key'}</div>
       </div>`).join('');
     if (result.logs) result.logs.forEach(l => addLog(l.msg, l.type));
+  }
+
+  async function loadStatus() {
+    try {
+      const res = await fetch('/api/fetch/status');
+      const data = await res.json();
+      if (data.lastFetch) {
+        showFetchResults(data.lastFetch);
+        document.getElementById('last-fetch-time').textContent = 'Last fetch: ' + new Date(data.lastFetch.timestamp).toLocaleString();
+      }
+      if (data.isFetching) setFetchingUI(true);
+    } catch(e) {}
   }</script>
 </body>
 </html>
