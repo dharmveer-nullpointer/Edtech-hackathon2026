@@ -511,6 +511,21 @@
       }
       if (data.isFetching) setFetchingUI(true);
     } catch(e) {}
+  }
+
+  async function pollStatus() {
+    try {
+      const res = await fetch('/api/fetch/status');
+      const data = await res.json();
+      if (!data.isFetching && document.getElementById('fetch-btn').disabled) {
+        setFetchingUI(false);
+        if (data.lastFetch) {
+          showFetchResults(data.lastFetch);
+          loadTrendingSkills();
+          document.getElementById('last-fetch-time').textContent = 'Last fetch: ' + new Date(data.lastFetch.timestamp).toLocaleString();
+        }
+      }
+    } catch(e) {}
   }</script>
 </body>
 </html>
