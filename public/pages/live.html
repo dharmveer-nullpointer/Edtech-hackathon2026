@@ -559,6 +559,16 @@
     p.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
     box.appendChild(p);
     box.scrollTop = box.scrollHeight;
-  }</script>
+  }
+
+  function clearLog() { document.getElementById('console-box').innerHTML = ''; }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadTicker();
+    loadStatus();
+    loadTrendingSkills();
+    setInterval(pollStatus, 3000);
+  });
+</script>
 </body>
 </html>
