@@ -526,6 +526,30 @@
         }
       }
     } catch(e) {}
+  }
+
+  async function loadTrendingSkills() {
+    try {
+      const res = await fetch('/api/skills?sort=-demandScore&limit=15');
+      const data = await res.json();
+      const skills = data.data || [];
+      const container = document.getElementById('trending-skills');
+      if (!skills.length) {
+        container.innerHTML = '<div class="skill-row" style="justify-content:center; color:var(--muted);">No skills yet — run fetch or seed the database.</div>';
+        return;
+      }
+      const max = Math.max(...skills.map(s => s.demandScore||0), 1);
+      container.innerHTML = skills.map((s,i) => `
+        <div class="skill-row">
+          <div class="skill-rank">${i+1}</div>
+          <div class="skill-name">${s.name}</div>
+          <span class="badge badge-outline" style="flex-shrink:0;">${s.category}</span>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:${Math.round((s.demandScore/max)*100)}%"></div></div>
+          <div class="skill-score">${s.demandScore}<span style="color:var(--muted);font-size:0.7rem;">/100</span></div>
+          ${s.trending ? '<span class="badge badge-blue" style="flex-shrink:0;">🔥 Hot</span>' : '<span style="min-width:55px;"></span>'}
+          <div class="skill-growth">↑${s.growthRate||0}%</div>
+        </div>`).join('');
+    } catch(e) {}
   }</script>
 </body>
 </html>
