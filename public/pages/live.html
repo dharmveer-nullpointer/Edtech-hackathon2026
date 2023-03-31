@@ -550,6 +550,15 @@
           <div class="skill-growth">↑${s.growthRate||0}%</div>
         </div>`).join('');
     } catch(e) {}
+  }
+
+  function addLog(msg, type='muted') {
+    const box = document.getElementById('console-box');
+    const p = document.createElement('p');
+    p.className = 'log-' + type;
+    p.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    box.appendChild(p);
+    box.scrollTop = box.scrollHeight;
   }</script>
 </body>
 </html>
