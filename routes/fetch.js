@@ -23,3 +23,19 @@ router.get('/run', async (req, res) => {
     isFetching = false;
   }
 });
+
+// Trigger via POST (used by Live Feed page button)
+router.post('/run', async (req, res) => {
+  if (isFetching) return res.json({ success: false, error: 'Fetch already in progress.' });
+  isFetching = true;
+  res.json({ success: true, message: 'Fetch started! Poll /api/fetch/status for updates.' });
+  try {
+    lastFetchResult = await runSkillFetch();
+  } catch(e) {
+    lastFetchResult = { success: false, error: e.message, timestamp: new Date().toISOString() };
+  } finally {
+    isFetching = false;
+  }
+});
+
+module.exports = router;
