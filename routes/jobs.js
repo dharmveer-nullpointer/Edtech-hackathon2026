@@ -38,3 +38,16 @@ router.get('/skill-demand', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// GET sector job counts
+router.get('/by-sector', async (req, res) => {
+  try {
+    const sectors = await Job.aggregate([
+      { $group: { _id: '$sector', count: { $sum: '$openings' }, avgSalary: { $avg: '$avgSalary' } } },
+      { $sort: { count: -1 } }
+    ]);
+    res.json({ success: true, data: sectors });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
