@@ -51,3 +51,16 @@ router.get('/by-sector', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// POST create job
+router.post('/', async (req, res) => {
+  try {
+    const job = new Job(req.body);
+    await job.save();
+    res.status(201).json({ success: true, data: job });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
+
+module.exports = router;
