@@ -16,3 +16,14 @@ router.get('/', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// GET top gap skills
+router.get('/top-gaps', async (req, res) => {
+  try {
+    const skills = await Skill.find({ gapScore: { $gt: 0 } })
+      .sort('-gapScore').limit(10);
+    res.json({ success: true, data: skills });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
