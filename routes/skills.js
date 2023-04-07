@@ -27,3 +27,25 @@ router.get('/top-gaps', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// GET by category summary
+router.get('/by-category', async (req, res) => {
+  try {
+    const summary = await Skill.aggregate([
+      {
+        $group: {
+          _id: '$category',
+          avgDemand: { $avg: '$demandScore' },
+          avgSupply: { $avg: '$supplyScore' },
+          avgGap: { $avg: '$gapScore' },
+          count: { $sum: 1 },
+          trendingCount: { $sum: { $cond: ['$trending', 1, 0] } }
+        }
+      },
+      { $sort: { avgGap: -1 } }
+    ]);
+    res.json({ success: true, data: summary });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
