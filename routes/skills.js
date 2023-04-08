@@ -60,3 +60,16 @@ router.post('/', async (req, res) => {
     res.status(400).json({ success: false, error: err.message });
   }
 });
+
+// PUT update skill
+router.put('/:id', async (req, res) => {
+  try {
+    const skill = await Skill.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+    if (!skill) return res.status(404).json({ success: false, error: 'Skill not found' });
+    res.json({ success: true, data: skill });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
+
+module.exports = router;
