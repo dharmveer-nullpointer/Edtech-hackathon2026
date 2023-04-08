@@ -49,3 +49,14 @@ router.get('/by-category', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// POST create skill
+router.post('/', async (req, res) => {
+  try {
+    const skill = new Skill(req.body);
+    await skill.save();
+    res.status(201).json({ success: true, data: skill });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
