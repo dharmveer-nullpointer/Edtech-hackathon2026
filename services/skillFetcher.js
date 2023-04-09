@@ -1,0 +1,88 @@
+const axios = require('axios');
+const Skill = require('../models/Skill');
+const Job   = require('../models/Job');
+
+const SKILL_MAP = {
+  'machine learning':       { name: 'Machine Learning',       category: 'AI/ML' },
+  'deep learning':          { name: 'Deep Learning',          category: 'AI/ML' },
+  'tensorflow':             { name: 'TensorFlow',             category: 'AI/ML' },
+  'pytorch':                { name: 'PyTorch',                category: 'AI/ML' },
+  'llm':                    { name: 'Large Language Models',  category: 'AI/ML' },
+  'large language model':   { name: 'Large Language Models',  category: 'AI/ML' },
+  'generative ai':          { name: 'Generative AI',          category: 'AI/ML' },
+  'genai':                  { name: 'Generative AI',          category: 'AI/ML' },
+  'prompt engineering':     { name: 'Prompt Engineering',     category: 'AI/ML' },
+  'mlops':                  { name: 'MLOps',                  category: 'AI/ML' },
+  'computer vision':        { name: 'Computer Vision',        category: 'AI/ML' },
+  'nlp':                    { name: 'NLP',                    category: 'AI/ML' },
+  'natural language':       { name: 'NLP',                    category: 'AI/ML' },
+  'hugging face':           { name: 'Hugging Face',           category: 'AI/ML' },
+  'langchain':              { name: 'LangChain',              category: 'AI/ML' },
+  'rag':                    { name: 'RAG',                    category: 'AI/ML' },
+  'openai':                 { name: 'OpenAI API',             category: 'AI/ML' },
+  'vector database':        { name: 'Vector Databases',       category: 'AI/ML' },
+  'fine-tuning':            { name: 'Model Fine-tuning',      category: 'AI/ML' },
+  'scikit':                 { name: 'Scikit-learn',           category: 'AI/ML' },
+  'xgboost':                { name: 'XGBoost',                category: 'AI/ML' },
+  'cybersecurity':          { name: 'Cybersecurity',          category: 'Cybersecurity' },
+  'penetration testing':    { name: 'Penetration Testing',    category: 'Cybersecurity' },
+  'pentest':                { name: 'Penetration Testing',    category: 'Cybersecurity' },
+  'zero trust':             { name: 'Zero Trust Security',    category: 'Cybersecurity' },
+  'cloud security':         { name: 'Cloud Security',         category: 'Cybersecurity' },
+  'siem':                   { name: 'SIEM & SOC',             category: 'Cybersecurity' },
+  'threat intelligence':    { name: 'Threat Intelligence',    category: 'Cybersecurity' },
+  'incident response':      { name: 'Incident Response',      category: 'Cybersecurity' },
+  'devsecops':              { name: 'DevSecOps',              category: 'Cybersecurity' },
+  'data engineering':       { name: 'Data Engineering',       category: 'Data Science' },
+  'apache spark':           { name: 'Apache Spark',           category: 'Data Science' },
+  'pyspark':                { name: 'Apache Spark',           category: 'Data Science' },
+  'kafka':                  { name: 'Apache Kafka',           category: 'Data Science' },
+  'dbt':                    { name: 'dbt',                    category: 'Data Science' },
+  'airflow':                { name: 'Apache Airflow',         category: 'Data Science' },
+  'tableau':                { name: 'Tableau',                category: 'Data Science' },
+  'power bi':               { name: 'Power BI',               category: 'Data Science' },
+  'snowflake':              { name: 'Snowflake',              category: 'Data Science' },
+  'databricks':             { name: 'Databricks',             category: 'Data Science' },
+  'kubernetes':             { name: 'Kubernetes',             category: 'Cloud' },
+  'k8s':                    { name: 'Kubernetes',             category: 'Cloud' },
+  'docker':                 { name: 'Docker',                 category: 'Cloud' },
+  'terraform':              { name: 'Terraform',              category: 'Cloud' },
+  'aws':                    { name: 'AWS',                    category: 'Cloud' },
+  'amazon web services':    { name: 'AWS',                    category: 'Cloud' },
+  'azure':                  { name: 'Azure',                  category: 'Cloud' },
+  'gcp':                    { name: 'GCP',                    category: 'Cloud' },
+  'google cloud':           { name: 'GCP',                    category: 'Cloud' },
+  'serverless':             { name: 'Serverless Computing',   category: 'Cloud' },
+  'infrastructure as code': { name: 'Infrastructure as Code', category: 'Cloud' },
+  'devops':                 { name: 'DevOps',                 category: 'Cloud' },
+  'ci/cd':                  { name: 'CI/CD',                  category: 'Cloud' },
+  'helm':                   { name: 'Helm',                   category: 'Cloud' },
+  'ansible':                { name: 'Ansible',                category: 'Cloud' },
+  'solar':                  { name: 'Solar PV Design',        category: 'Green Energy' },
+  'renewable energy':       { name: 'Renewable Energy',       category: 'Green Energy' },
+  'energy storage':         { name: 'Energy Storage Systems', category: 'Green Energy' },
+  'smart grid':             { name: 'Smart Grid Technology',  category: 'Green Energy' },
+  'carbon footprint':       { name: 'Carbon Footprint Analysis', category: 'Green Energy' },
+  'sustainability':         { name: 'Sustainability',         category: 'Green Energy' },
+  'react':                  { name: 'React',                  category: 'Web Dev' },
+  'next.js':                { name: 'Next.js',                category: 'Web Dev' },
+  'node.js':                { name: 'Node.js',                category: 'Web Dev' },
+  'typescript':             { name: 'TypeScript',             category: 'Web Dev' },
+  'graphql':                { name: 'GraphQL',                category: 'Web Dev' },
+  'python':                 { name: 'Python',                 category: 'Data Science' },
+  'sql':                    { name: 'SQL',                    category: 'Data Science' },
+  'linux':                  { name: 'Linux',                  category: 'Cloud' },
+};
+
+function extractSkills(text) {
+  if (!text) return [];
+  const lower = text.toLowerCase();
+  const found = new Map();
+  for (const [kw, meta] of Object.entries(SKILL_MAP)) {
+    if (lower.includes(kw)) {
+      if (!found.has(meta.name)) found.set(meta.name, { ...meta, count: 0 });
+      found.get(meta.name).count++;
+    }
+  }
+  return [...found.values()];
+}
