@@ -86,3 +86,36 @@ function extractSkills(text) {
   }
   return [...found.values()];
 }
+
+async function fetchRemotive(log) {
+  log('🌐 Remotive: connecting...');
+  const cats = [
+    { cat: 'software-dev',    sector: 'Web Dev' },
+    { cat: 'data',            sector: 'Data Science' },
+    { cat: 'devops-sysadmin', sector: 'Cloud' },
+    { cat: 'security',        sector: 'Cybersecurity' },
+  ];
+  const jobs = [];
+  for (const { cat, sector } of cats) {
+    try {
+      const res = await axios.get('https://remotive.com/api/remote-jobs', {
+        params: { category: cat, limit: 50 },
+        timeout: 12000,
+        headers: { 'User-Agent': 'SkillBridgeApp/1.0' }
+      });
+      const list = res.data?.jobs || [];
+      log(`  ✓ Remotive [${cat}]: ${list.length} jobs`);
+      for (const j of list) {
+        jobs.push({
+          title: j.title, company: j.company_name, sector,
+          skills: extractSkills(`${j.title} ${j.description || ''} ${(j.tags||[]).join(' ')}`),
+          source: 'remotive'
+        });
+      }
+    } catch (e) {
+      log(`  ⚠ Remotive [${cat}]: ${e.message}`, 'warn');
+    }
+  }
+  log(`✅ Remotive: ${jobs.length} jobs`);
+  return jobs;
+}
