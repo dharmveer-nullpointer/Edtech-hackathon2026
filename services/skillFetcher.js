@@ -119,3 +119,35 @@ async function fetchRemotive(log) {
   log(`✅ Remotive: ${jobs.length} jobs`);
   return jobs;
 }
+
+async function fetchAdzuna(log) {
+  const ID = process.env.ADZUNA_APP_ID, KEY = process.env.ADZUNA_APP_KEY;
+  if (!ID || ID === 'your_adzuna_app_id_here') {
+    log('⚠ Adzuna: No key → skipping. Free at developer.adzuna.com', 'warn');
+    return [];
+  }
+  log('🌐 Adzuna: connecting...');
+  const queries = [
+    { q: 'machine learning', sector: 'AI/ML' },
+    { q: 'data engineer',    sector: 'Data Science' },
+    { q: 'cybersecurity',    sector: 'Cybersecurity' },
+    { q: 'cloud devops',     sector: 'Cloud' },
+    { q: 'renewable energy', sector: 'Green Energy' },
+  ];
+  const jobs = [];
+  for (const { q, sector } of queries) {
+    try {
+      const res = await axios.get(`https://api.adzuna.com/v1/api/jobs/in/search/1`, {
+        params: { app_id: ID, app_key: KEY, results_per_page: 20, what: q, 'content-type': 'application/json' },
+        timeout: 10000
+      });
+      const list = res.data?.results || [];
+      log(`  ✓ Adzuna [${q}]: ${list.length} jobs`);
+      for (const j of list) {
+        jobs.push({ title: j.title, company: j.company?.display_name, sector, skills: extractSkills(`${j.title} ${j.description||''}`), source: 'adzuna' });
+      }
+    } catch (e) { log(`  ⚠ Adzuna [${q}]: ${e.message}`, 'warn'); }
+  }
+  log(`✅ Adzuna: ${jobs.length} jobs`);
+  return jobs;
+}
