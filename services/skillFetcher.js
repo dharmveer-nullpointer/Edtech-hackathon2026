@@ -151,3 +151,37 @@ async function fetchAdzuna(log) {
   log(`✅ Adzuna: ${jobs.length} jobs`);
   return jobs;
 }
+
+async function fetchJSearch(log) {
+  const KEY = process.env.RAPIDAPI_KEY;
+  if (!KEY || KEY === 'your_rapidapi_key_here') {
+    log('⚠ JSearch: No RAPIDAPI_KEY → skipping. Free at rapidapi.com/jsearch', 'warn');
+    return [];
+  }
+  log('🌐 JSearch (LinkedIn + Indeed): connecting...');
+  const queries = [
+    { q: 'AI machine learning engineer', sector: 'AI/ML' },
+    { q: 'data scientist data engineer', sector: 'Data Science' },
+    { q: 'cybersecurity cloud security', sector: 'Cybersecurity' },
+    { q: 'cloud engineer kubernetes',    sector: 'Cloud' },
+    { q: 'solar renewable energy',       sector: 'Green Energy' },
+  ];
+  const jobs = [];
+  for (const { q, sector } of queries) {
+    try {
+      const res = await axios.get('https://jsearch.p.rapidapi.com/search', {
+        params: { query: q, num_pages: '1', date_posted: 'month' },
+        headers: { 'X-RapidAPI-Key': KEY, 'X-RapidAPI-Host': 'jsearch.p.rapidapi.com' },
+        timeout: 12000
+      });
+      const list = res.data?.data || [];
+      log(`  ✓ JSearch [${q}]: ${list.length} jobs`);
+      for (const j of list) {
+        const text = [j.job_title, j.job_description||'', ...(j.job_required_skills||[])].join(' ');
+        jobs.push({ title: j.job_title, company: j.employer_name, sector, skills: extractSkills(text), source: 'jsearch' });
+      }
+    } catch (e) { log(`  ⚠ JSearch [${q}]: ${e.message}`, 'warn'); }
+  }
+  log(`✅ JSearch: ${jobs.length} jobs`);
+  return jobs;
+}
