@@ -185,3 +185,28 @@ async function fetchJSearch(log) {
   log(`✅ JSearch: ${jobs.length} jobs`);
   return jobs;
 }
+
+async function fetchSerpTrends(log) {
+  const KEY = process.env.SERPAPI_KEY;
+  if (!KEY || KEY === 'your_serpapi_key_here') {
+    log('⚠ SerpAPI: No key → no Google Trends. Free 100/mo at serpapi.com', 'warn');
+    return {};
+  }
+  log('🌐 SerpAPI Google Trends: connecting...');
+  const keywords = ['machine learning','kubernetes','cybersecurity','data engineering','generative AI','MLOps','LangChain','cloud security'];
+  const scores = {};
+  try {
+    const res = await axios.get('https://serpapi.com/search', {
+      params: { engine: 'google_trends', q: keywords.join(','), data_type: 'TIMESERIES', api_key: KEY, date: 'today 3-m' },
+      timeout: 12000
+    });
+    const timeline = res.data?.interest_over_time?.timeline_data || [];
+    keywords.forEach((kw, i) => {
+      let total = 0, count = 0;
+      timeline.forEach(pt => { const v = pt.values?.[i]?.extracted_value; if (v !== undefined) { total += v; count++; } });
+      scores[kw.toLowerCase()] = count > 0 ? Math.round(total / count) : 0;
+    });
+    log(`✅ Google Trends: ${Object.keys(scores).length} keywords tracked`);
+  } catch(e) { log(`⚠ SerpAPI: ${e.message}`, 'warn'); }
+  return scores;
+}
