@@ -210,3 +210,51 @@ async function fetchSerpTrends(log) {
   } catch(e) { log(`⚠ SerpAPI: ${e.message}`, 'warn'); }
   return scores;
 }
+
+async function updateDatabase(allJobs, trendScores, log) {
+  const freq = new Map();
+  for (const job of allJobs) {
+    for (const skill of (job.skills || [])) {
+      if (!freq.has(skill.name)) freq.set(skill.name, { category: skill.category, jobCount: 0, sources: new Set() });
+      freq.get(skill.name).jobCount++;
+      freq.get(skill.name).sources.add(job.source);
+    }
+  }
+  const total = Math.max(allJobs.length, 1);
+  log(`\n📊 Processing ${freq.size} unique skills from ${total} jobs...`);
+  let updated = 0, created = 0;
+  for (const [name, data] of freq) {
+    const freqScore   = Math.min(100, Math.round((data.jobCount / total) * 350));
+    const trend       = trendScores[name.toLowerCase()] || 0;
+    const demandScore = Math.min(100, Math.round(freqScore * 0.75 + trend * 0.25));
+    const growthRate  = Math.min(200, data.jobCount * 3);
+    const trending    = data.jobCount >= 4 || trend > 60;
+    try {
+      const existing = await Skill.findOne({ name });
+      if (existing) {
+        existing.demandScore = demandScore;
+        existing.trending    = trending;
+        existing.growthRate  = growthRate;
+        existing.tags        = [...data.sources];
+        await existing.save();
+        updated++;
+      } else {
+        await Skill.create({ name, category: data.category, demandScore, supplyScore: Math.max(10, demandScore - 30), trending, growthRate, avgSalaryBoost: Math.round(demandScore * 0.4), tags: [...data.sources] });
+        created++;
+      }
+    } catch(e) {}
+  }
+  try {
+    await Job.deleteMany({ source: { $in: ['remotive','adzuna','jsearch'] } });
+    let saved = 0;
+    for (const j of allJobs.slice(0, 300)) {
+      try {
+        await Job.create({ title: j.title||'Unknown', company: j.company||'Various', sector: j.sector||'Other', requiredSkills: j.skills.map(s => s.name), openings: 1, experience: 'Mid', isActive: true, source: j.source });
+        saved++;
+      } catch(e) {}
+    }
+    log(`✅ Jobs saved: ${saved}`);
+  } catch(e) { log(`⚠ Job save error: ${e.message}`, 'warn'); }
+  log(`✅ Skills: ${updated} updated, ${created} new`);
+  return { updated, created, uniqueSkills: freq.size };
+}
