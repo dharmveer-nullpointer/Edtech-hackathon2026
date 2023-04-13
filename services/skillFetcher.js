@@ -258,3 +258,36 @@ async function updateDatabase(allJobs, trendScores, log) {
   log(`✅ Skills: ${updated} updated, ${created} new`);
   return { updated, created, uniqueSkills: freq.size };
 }
+
+async function runSkillFetch(logFn) {
+  const logs = [];
+  const log = (msg, type = 'info') => {
+    console.log(msg);
+    logs.push({ msg, type, time: new Date().toISOString() });
+    if (logFn) logFn(msg, type);
+  };
+  const start = Date.now();
+  log('🚀 SkillBridge live fetch starting...');
+  try {
+    const [remotiveJobs, adzunaJobs, jsearchJobs, trendScores] = await Promise.all([
+      fetchRemotive(log), fetchAdzuna(log), fetchJSearch(log), fetchSerpTrends(log),
+    ]);
+    const allJobs = [...remotiveJobs, ...adzunaJobs, ...jsearchJobs];
+    log(`\n📦 Total jobs collected: ${allJobs.length}`);
+    if (allJobs.length === 0) log('⚠ No jobs fetched. Check network/API keys.', 'warn');
+    const dbStats = await updateDatabase(allJobs, trendScores, log);
+    const elapsed = ((Date.now() - start) / 1000).toFixed(1);
+    const result = {
+      success: true, timestamp: new Date().toISOString(), elapsed: elapsed + 's',
+      sources: { remotive: remotiveJobs.length, adzuna: adzunaJobs.length, jsearch: jsearchJobs.length, googleTrends: Object.keys(trendScores).length },
+      db: { ...dbStats, jobsSaved: allJobs.length }, logs
+    };
+    log(`\n🎉 Done in ${elapsed}s`);
+    return result;
+  } catch (err) {
+    log(`❌ Fatal: ${err.message}`, 'error');
+    return { success: false, error: err.message, logs };
+  }
+}
+
+module.exports = { runSkillFetch };
