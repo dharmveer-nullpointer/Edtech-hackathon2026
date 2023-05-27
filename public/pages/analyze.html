@@ -135,6 +135,8 @@
     .save-indicator.saving { color: var(--muted); background: var(--panel); border-color: var(--border); }
     .save-indicator.error { color: var(--amber); background: var(--amber-light); border-color: #FCD34D; }
     .save-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .save-dot.pulse { animation: pulse 1.2s ease infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
   </style>
 </head>
 <body>
