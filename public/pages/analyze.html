@@ -156,6 +156,10 @@
     .step.active .step-label { color: var(--blue); }
     .step.done .step-label { color: var(--green); }
     .step-line { width: 32px; height: 2px; background: var(--border); flex-shrink: 0; margin: 0 0.25rem; }
+    .step.done + .step .step-line, .step-line.done { background: var(--green); }
+
+    /* ─── FORM GRID ─── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-bottom: 1.75rem; }
   </style>
 </head>
 <body>
