@@ -358,7 +358,20 @@
         <span>Select a target sector above to see relevant skills to choose from.</span>
       </div>
 
-      
+      <div id="skills-section" style="display:none; margin-bottom:1.75rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+          <label class="form-label" style="margin:0;">Tick the skills you already know</label>
+          <span style="font-size:0.8rem; font-weight:600; color:var(--blue); background:var(--blue-light); padding:0.2rem 0.7rem; border-radius:100px;" id="selected-count">0 selected</span>
+        </div>
+        <div class="skills-box">
+          <div id="skill-tags" style="display:flex; flex-wrap:wrap; gap:0.45rem;"></div>
+        </div>
+        <div style="display:flex; gap:0.65rem; align-items:stretch;">
+          <input type="text" id="custom-skill" class="input-field" style="flex:1;" placeholder="Add a skill not listed above..." />
+          <button onclick="addCustomSkill()" class="btn-outline" style="padding:0.85rem 1.25rem; white-space:nowrap; flex-shrink:0;">+ Add</button>
+        </div>
+        <p style="color:var(--muted); font-size:0.75rem; margin-top:0.5rem;">💡 Click skills to select. Don't see yours? Type it above and hit + Add.</p>
+      </div>
 
       <!-- ─── SUBMIT ROW ─── -->
       <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
