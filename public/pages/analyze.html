@@ -376,7 +376,10 @@
       <!-- ─── SUBMIT ROW ─── -->
       <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
         <button onclick="runAnalysis()" class="btn-primary-lg">Analyze My Skill Gap →</button>
-        
+        <div id="loading-indicator" style="display:none; align-items:center; gap:0.65rem;">
+          <div class="spinner"></div>
+          <span style="color:var(--muted); font-size:0.85rem;">Scanning market data...</span>
+        </div>
         <!-- Auto-save status pill -->
         
       </div>
