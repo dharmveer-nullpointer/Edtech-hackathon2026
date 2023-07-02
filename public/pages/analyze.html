@@ -493,6 +493,38 @@
 
   let ty0 = 0;
   drawer.addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
-  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });</script>
+  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });
+
+  /* ═══════════════════════════════════════════════
+     AUTO-SAVE PROFILE TO DB
+     Fires when the user clicks "Analyze My Skill Gap"
+     Uses the auth token if the user is logged in.
+     Silently saves: name, targetRole, targetSector, education.
+     Shows a small status pill next to the button.
+  ═══════════════════════════════════════════════ */
+  function showSaveIndicator(state) {
+    // state: 'saving' | 'saved' | 'error' | 'noauth'
+    const el   = document.getElementById('save-indicator');
+    const dot  = document.getElementById('save-dot');
+    const text = document.getElementById('save-text');
+    el.className = 'save-indicator';
+    dot.className = 'save-dot';
+
+    if (state === 'saving') {
+      el.classList.add('saving'); el.style.display = 'inline-flex';
+      dot.classList.add('pulse');
+      text.textContent = 'Saving profile…';
+    } else if (state === 'saved') {
+      el.style.display = 'inline-flex';
+      text.textContent = '✓ Profile saved';
+      setTimeout(() => { el.style.display = 'none'; }, 3500);
+    } else if (state === 'error') {
+      el.classList.add('error'); el.style.display = 'inline-flex';
+      text.textContent = '⚠ Save failed';
+      setTimeout(() => { el.style.display = 'none'; }, 4000);
+    } else {
+      el.style.display = 'none';
+    }
+  }</script>
 </body>
 </html>
