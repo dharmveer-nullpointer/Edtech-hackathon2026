@@ -525,6 +525,45 @@
     } else {
       el.style.display = 'none';
     }
+  }
+
+  async function saveProfileToDB() {
+    const token = localStorage.getItem('sb_token');
+    if (!token) return; // not logged in — skip silently
+
+    const payload = {
+      name:         document.getElementById('name').value.trim(),
+      targetRole:   document.getElementById('role').value.trim(),
+      targetSector: document.getElementById('sector').value,
+      education:    { field: document.getElementById('education').value.trim() }
+    };
+
+    // Only save if there is at least one non-empty field
+    const hasData = payload.name || payload.targetRole || payload.targetSector || payload.education.field;
+    if (!hasData) return;
+
+    showSaveIndicator('saving');
+
+    try {
+      const res  = await fetch('/api/auth/profile', {
+        method:  'PUT',
+        headers: {
+          'Content-Type':  'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.success) {
+        // Keep localStorage in sync
+        localStorage.setItem('sb_user', JSON.stringify(data.user));
+        showSaveIndicator('saved');
+      } else {
+        showSaveIndicator('error');
+      }
+    } catch(e) {
+      showSaveIndicator('error');
+    }
   }</script>
 </body>
 </html>
