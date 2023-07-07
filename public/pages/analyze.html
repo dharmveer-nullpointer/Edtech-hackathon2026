@@ -610,6 +610,12 @@
       </span>`
     ).join('');
     updateCount();
+  }
+
+  function toggleSkill(el, skill) {
+    if (selectedSkills.has(skill)) { selectedSkills.delete(skill); el.classList.remove('active'); }
+    else { selectedSkills.add(skill); el.classList.add('active'); }
+    updateCount();
   }</script>
 </body>
 </html>
