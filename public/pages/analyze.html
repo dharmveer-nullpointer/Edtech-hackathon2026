@@ -616,6 +616,27 @@
     if (selectedSkills.has(skill)) { selectedSkills.delete(skill); el.classList.remove('active'); }
     else { selectedSkills.add(skill); el.classList.add('active'); }
     updateCount();
+  }
+
+  function updateCount() {
+    const c = selectedSkills.size;
+    document.getElementById('selected-count').textContent = c === 0 ? '0 selected' : `${c} selected`;
+  }
+
+  function addCustomSkill() {
+    const input = document.getElementById('custom-skill');
+    const val = input.value.trim();
+    if (!val) return;
+    selectedSkills.add(val);
+    const container = document.getElementById('skill-tags');
+    const tag = document.createElement('span');
+    tag.className = 'skill-tag active';
+    tag.setAttribute('data-skill', val);
+    tag.textContent = val;
+    tag.onclick = () => { selectedSkills.delete(val); tag.remove(); updateCount(); };
+    container.appendChild(tag);
+    input.value = '';
+    updateCount();
   }</script>
 </body>
 </html>
