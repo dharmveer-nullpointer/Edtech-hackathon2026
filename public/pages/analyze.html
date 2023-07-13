@@ -637,6 +637,24 @@
     container.appendChild(tag);
     input.value = '';
     updateCount();
-  }</script>
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('custom-skill')?.addEventListener('keydown', e => { if (e.key === 'Enter') addCustomSkill(); });
+
+    // Pre-fill form from localStorage if user is logged in
+    try {
+      const user = JSON.parse(localStorage.getItem('sb_user') || 'null');
+      if (user) {
+        if (user.name        && !document.getElementById('name').value)      document.getElementById('name').value      = user.name;
+        if (user.targetRole  && !document.getElementById('role').value)      document.getElementById('role').value      = user.targetRole;
+        if (user.education?.field && !document.getElementById('education').value) document.getElementById('education').value = user.education.field;
+        if (user.targetSector) {
+          document.getElementById('sector').value = user.targetSector;
+          onSectorChange();
+        }
+      }
+    } catch(e) {}
+  });</script>
 </body>
 </html>
