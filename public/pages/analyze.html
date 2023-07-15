@@ -691,6 +691,80 @@
       analyzeBtn.disabled = false;
       showError('Cannot connect to server. Make sure backend is running on port 3000.');
     }
+  }
+
+  function renderResults(data) {
+    const { analysis, recommendedCourses } = data;
+    document.getElementById('form-section').style.display = 'none';
+    document.getElementById('results').style.display = 'block';
+    setStep(3);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const score = analysis.readinessScore;
+    setTimeout(() => {
+      document.getElementById('score-ring').style.strokeDashoffset = 408 - (408 * score / 100);
+    }, 120);
+    document.getElementById('score-text').textContent = score + '%';
+
+    const vBadge = document.getElementById('verdict-badge');
+    vBadge.textContent = analysis.verdict;
+    if (score >= 70) {
+      vBadge.style.background = 'var(--green-light)'; vBadge.style.color = 'var(--green)';
+      document.getElementById('score-ring').setAttribute('stroke', 'var(--green)');
+    } else if (score >= 40) {
+      vBadge.style.background = 'var(--amber-light)'; vBadge.style.color = 'var(--amber)';
+      document.getElementById('score-ring').setAttribute('stroke', 'var(--amber)');
+    } else {
+      vBadge.style.background = 'var(--red-light)'; vBadge.style.color = 'var(--red)';
+      document.getElementById('score-ring').setAttribute('stroke', 'var(--red)');
+    }
+
+    const name = document.getElementById('name').value.trim();
+    const sector = document.getElementById('sector').value;
+    document.getElementById('result-name').textContent = name ? `${name}'s Report` : 'Your Gap Report';
+    document.getElementById('result-desc').textContent =
+      `You have ${analysis.strongSkills.length} of ${analysis.totalRequiredSkills} required skills for ${sector}. ${analysis.missingSkills.length} gap(s) identified.`;
+    document.getElementById('res-strong').textContent = analysis.strongSkills.length;
+    document.getElementById('res-missing').textContent = analysis.missingSkills.length;
+    document.getElementById('res-total').textContent = analysis.totalRequiredSkills;
+    document.getElementById('sector-label').textContent = sector;
+
+    const allSkills = [...analysis.strongSkills, ...analysis.missingSkills];
+    document.getElementById('all-industry-skills').innerHTML = allSkills.map(s =>
+      analysis.strongSkills.includes(s)
+        ? `<span class="skill-found">✓ ${s}</span>`
+        : `<span class="skill-missing">✗ ${s}</span>`
+    ).join('') || '<span style="color:var(--muted)">No industry data found</span>';
+
+    document.getElementById('strong-skills-list').innerHTML = analysis.strongSkills.length
+      ? analysis.strongSkills.map(s => `<span class="skill-found">${s}</span>`).join('')
+      : '<span style="color:var(--muted);font-size:0.85rem;">No matching skills detected.</span>';
+
+    document.getElementById('missing-skills-list').innerHTML = analysis.missingSkills.length
+      ? analysis.missingSkills.map(s => `<span class="skill-missing">${s}</span>`).join('')
+      : '<span style="color:var(--green);font-size:0.85rem;font-weight:600;">🎉 No gaps found — you\'re job ready!</span>';
+
+    document.getElementById('btn-roadmap').href = `/roadmap?sector=${encodeURIComponent(sector)}`;
+
+    document.getElementById('courses-grid').innerHTML = (recommendedCourses || []).map(c => `
+      <div class="course-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="badge badge-blue">${c.type || 'Course'}</span>
+          <span style="font-size:0.78rem;font-weight:700;color:var(--amber);">⭐ ${c.rating || 4.5}</span>
+        </div>
+        <div>
+          <h4 style="font-family:'Fraunces',serif;font-weight:700;font-size:0.95rem;line-height:1.3;margin-bottom:0.3rem;">${c.title}</h4>
+          <p style="color:var(--muted);font-size:0.78rem;">${c.provider}</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+          ${(c.skills||[]).slice(0,3).map(sk => `<span style="background:var(--panel);border:1px solid var(--border);padding:0.15rem 0.5rem;font-size:0.68rem;color:var(--ink-soft);border-radius:100px;">${sk}</span>`).join('')}
+        </div>
+        <div class="course-footer">
+          <span style="font-family:'Fraunces',serif;font-weight:900;color:var(--blue);">${c.price === 0 ? '🆓 Free' : '$' + c.price}</span>
+          <span style="color:var(--muted);font-size:0.78rem;">${c.duration || ''}</span>
+        </div>
+      </div>`).join('')
+      || '<p style="color:var(--muted);grid-column:1/-1;">No courses found. Try running the seed script.</p>';
   }</script>
 </body>
 </html>
