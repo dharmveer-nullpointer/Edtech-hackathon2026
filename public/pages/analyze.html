@@ -765,6 +765,15 @@
         </div>
       </div>`).join('')
       || '<p style="color:var(--muted);grid-column:1/-1;">No courses found. Try running the seed script.</p>';
+  }
+
+  function resetForm() {
+    document.getElementById('form-section').style.display = 'block';
+    document.getElementById('results').style.display = 'none';
+    setStep(document.getElementById('sector').value ? 2 : 1);
+    const sector = document.getElementById('sector').value;
+    if (sector) renderSkillTags(sector);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }</script>
 </body>
 </html>
