@@ -774,6 +774,10 @@
     const sector = document.getElementById('sector').value;
     if (sector) renderSkillTags(sector);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }</script>
+  }
+
+  function showError(msg) { const el = document.getElementById('error-msg'); el.textContent = '⚠️ ' + msg; el.style.display = 'block'; }
+  function hideError() { document.getElementById('error-msg').style.display = 'none'; }
+</script>
 </body>
 </html>
