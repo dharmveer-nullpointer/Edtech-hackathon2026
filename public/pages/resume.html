@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Take You Forward — Resume Analyzer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --sky: #EBF4FF;
+      --sky-mid: #D4E9FF;
+      --blue: #2563EB;
+      --blue-light: #DBEAFE;
+      --blue-muted: #93C5FD;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #94A3B8;
+      --border: #E2EAF4;
+      --white: #FFFFFF;
+      --panel: #F8FAFD;
+      --accent: #0EA5E9;
+      --green: #10B981;
+      --green-light: #D1FAE5;
+      --orange: #F59E0B;
+      --orange-light: #FEF3C7;
+      --red: #EF4444;
+      --red-light: #FEE2E2;
+      --nav-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo"><span class="logo-dot"></span>Take You Forward</a>
+    
+    
+  </div>
+</nav>
+
+<!-- ─── BACKDROP ─── -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!-- ─── MOBILE BOTTOM DRAWER ─── -->
+<div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer-handle"></div>
+  
+  <div class="nav-carousel-section">
+    <p class="nav-carousel-label">Navigate</p>
+    
+    
+  </div>
+  <div class="drawer-cta">
+    <a href="/analyze"><span>Start Free Analysis</span><span>→</span></a>
+  </div>
+</div>
+
+<!-- ─── PAGE ─── -->
+<div id="page">
+
+  <!-- TICKER -->
+  <div style="margin-top:var(--nav-h);" class="ticker">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+
+  <!-- HERO + UPLOAD -->
+  <div class="section" style="padding-top:4rem;">
+
+    <!-- Hero -->
+    <div style="max-width:640px; margin-bottom:3rem;">
+      <div class="badge badge-blue badge-dot fade-up delay-1" style="margin-bottom:1.25rem;">AI Resume Analyzer</div>
+      <h1 class="fade-up delay-2" style="font-size:clamp(2.2rem,6vw,4rem); font-weight:900; line-height:0.93; letter-spacing:-0.02em; margin-bottom:1.1rem;">
+        Upload Resume.<br>Get Your<br><span style="color:var(--blue);">Gap Report.</span>
+      </h1>
+      <p class="fade-up delay-3" style="color:var(--ink-soft); font-size:clamp(0.88rem,2vw,1rem); line-height:1.7; max-width:500px;">
+        Our engine scans your resume for skills, compares them to real job market demands, and tells you exactly what you're missing — with a personalized learning path.
+      </p>
+    </div>
+
+    <!-- ─── UPLOAD SECTION ─── -->
+    <div id="upload-section">
+      
+
+      
+
+      <div style="margin-top:1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <button onclick="analyzeResume()" class="btn-primary lg" id="analyze-btn">Analyze Resume →</button>
+        
+      </div>
+
+      <div class="error-msg" id="error-msg"></div>
+    </div>
+
+    <!-- ─── RESULTS ─── -->
+    <div id="results" style="display:none; margin-top:0.5rem;">
+
+      <!-- Score Banner -->
+      <div class="score-card fade-up stagger-1">
+        <svg width="130" height="130" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="58" fill="none" stroke="var(--sky-mid)" stroke-width="8"/>
+          <circle id="score-ring" cx="70" cy="70" r="58" fill="none" stroke="var(--blue)" stroke-width="8"
+            stroke-dasharray="364" stroke-dashoffset="364" stroke-linecap="round"
+            transform="rotate(-90 70 70)" class="progress-ring"/>
+          <text x="70" y="65" text-anchor="middle" fill="#0F172A" font-family="Fraunces,serif" font-size="26" font-weight="900" id="score-num">0</text>
+          <text x="70" y="84" text-anchor="middle" fill="#94A3B8" font-family="Outfit,sans-serif" font-size="9" letter-spacing="1">READINESS %</text>
+        </svg>
+        <div>
+          <div id="verdict" class="badge badge-blue" style="margin-bottom:0.75rem; font-size:0.78rem;">—</div>
+          <h2 id="result-title" style="font-size:1.55rem; font-weight:900; margin-bottom:0.5rem; line-height:1.15;"></h2>
+          <p id="result-summary" style="color:var(--ink-soft); line-height:1.65; max-width:460px; font-size:0.9rem;"></p>
+          
+        </div>
+      </div>
+
+      <!-- Skills Found / Missing -->
+      
+
+      <!-- CTA Buttons -->
+      
+
+      <!-- Recommended Courses -->
+      
+
+    </div><!-- /results -->
+
+    <!-- CTA (always visible, below upload) -->
+    
+
+  </div><!-- /section -->
+
+  <!-- FOOTER -->
+  
+
+</div><!-- #page -->
+
+<script>
+  /* ─── DRAWER ─── */
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('mobileDrawer');
+  const backdrop  = document.getElementById('navBackdrop');
+  const closeBtn  = document.getElementById('drawerClose');
+  const carousel  = document.getElementById('navCarousel');
+  const dots      = document.querySelectorAll('#carouselDots span');
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }</script>
+</body>
+</html>
