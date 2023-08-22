@@ -125,6 +125,10 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
     .spinner { width: 18px; height: 18px; border: 2px solid var(--blue-light); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0; }
+
+    /* ─── UPLOAD ZONE ─── */
+    .upload-zone { border: 2px dashed var(--border); border-radius: 18px; padding: 3.5rem 2rem; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; background: var(--panel); }
+    .upload-zone:hover, .upload-zone.drag-over { border-color: var(--blue); background: var(--blue-light); }
   </style>
 </head>
 <body>
