@@ -254,7 +254,16 @@
 
     <!-- ─── UPLOAD SECTION ─── -->
     <div id="upload-section">
-      
+      <div class="upload-zone fade-up delay-3" id="dropzone"
+        ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+        <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.txt" onchange="onFileSelect(event)" />
+        <div style="pointer-events:none;">
+          <div style="font-size:3rem; margin-bottom:1rem;">📄</div>
+          <h3 style="font-family:'Fraunces',serif; font-size:1.2rem; font-weight:700; margin-bottom:0.5rem;">Drop your resume here</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">or click to browse</p>
+          <p style="color:var(--muted); font-size:0.75rem; margin-top:0.65rem;">Supports: PDF, DOC, DOCX, TXT — Max 5MB</p>
+        </div>
+      </div>
 
       
 
