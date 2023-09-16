@@ -265,7 +265,14 @@
         </div>
       </div>
 
-      
+      <div class="file-preview" id="file-preview">
+        <span style="font-size:1.4rem;">✅</span>
+        <div style="flex:1; min-width:0;">
+          <div id="file-name" style="font-weight:600; font-size:0.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+          <div id="file-size" style="color:var(--muted); font-size:0.8rem; margin-top:0.15rem;"></div>
+        </div>
+        <button onclick="clearFile()" class="btn-outline sm">Remove</button>
+      </div>
 
       <div style="margin-top:1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
         <button onclick="analyzeResume()" class="btn-primary lg" id="analyze-btn">Analyze Resume →</button>
