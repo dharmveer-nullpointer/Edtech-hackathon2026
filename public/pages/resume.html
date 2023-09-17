@@ -276,7 +276,9 @@
 
       <div style="margin-top:1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
         <button onclick="analyzeResume()" class="btn-primary lg" id="analyze-btn">Analyze Resume →</button>
-        
+        <div id="loading" style="display:none; align-items:center; gap:0.65rem; color:var(--muted); font-size:0.85rem;">
+          <div class="spinner"></div> Scanning your resume…
+        </div>
       </div>
 
       <div class="error-msg" id="error-msg"></div>
