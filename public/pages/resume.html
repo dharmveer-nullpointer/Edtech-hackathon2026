@@ -395,6 +395,20 @@
     hamburger.classList.remove('open');
     hamburger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-  }</script>
+  }
+
+  hamburger.addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
+  closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('.nav-card, .drawer-cta a').forEach(el => el.addEventListener('click', closeDrawer));
+
+  /* ─── CAROUSEL DOT TRACKING ─── */
+  carousel.addEventListener('scroll', () => {
+    const card = carousel.querySelector('.nav-card');
+    if (!card) return;
+    const w = card.offsetWidth + 8;
+    const idx = Math.min(Math.round(carousel.scrollLeft / w), dots.length - 1);
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }, { passive: true });</script>
 </body>
 </html>
