@@ -428,6 +428,12 @@
       const items = demo.map(n => `<span class="ticker-item"><span class="dot"></span>${n} — High Demand</span>`).join('');
       document.getElementById('ticker').innerHTML = items + items;
     }
-  }</script>
+  }
+
+  /* ─── FILE HANDLING ─── */
+  let selectedFile = null;
+  let analysisResult = null;
+
+  function onDragOver(e) { e.preventDefault(); document.getElementById('dropzone').classList.add('drag-over'); }</script>
 </body>
 </html>
