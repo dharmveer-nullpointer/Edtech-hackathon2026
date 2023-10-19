@@ -434,6 +434,13 @@
   let selectedFile = null;
   let analysisResult = null;
 
-  function onDragOver(e) { e.preventDefault(); document.getElementById('dropzone').classList.add('drag-over'); }</script>
+  function onDragOver(e) { e.preventDefault(); document.getElementById('dropzone').classList.add('drag-over'); }
+  function onDragLeave() { document.getElementById('dropzone').classList.remove('drag-over'); }
+  function onDrop(e) {
+    e.preventDefault();
+    document.getElementById('dropzone').classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) setFile(file);
+  }</script>
 </body>
 </html>
