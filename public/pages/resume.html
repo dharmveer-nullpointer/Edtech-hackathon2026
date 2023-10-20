@@ -441,6 +441,14 @@
     document.getElementById('dropzone').classList.remove('drag-over');
     const file = e.dataTransfer.files[0];
     if (file) setFile(file);
+  }
+  function onFileSelect(e) { const file = e.target.files[0]; if (file) setFile(file); }
+
+  function setFile(file) {
+    selectedFile = file;
+    document.getElementById('file-name').textContent = file.name;
+    document.getElementById('file-size').textContent = (file.size / 1024).toFixed(1) + ' KB';
+    document.getElementById('file-preview').style.display = 'flex';
   }</script>
 </body>
 </html>
