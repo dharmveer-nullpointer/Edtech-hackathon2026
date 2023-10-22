@@ -483,6 +483,61 @@
       document.getElementById('analyze-btn').disabled = false;
       showError('Server error. Make sure the backend is running.');
     }
+  }
+
+  function renderResults(data) {
+    document.getElementById('upload-section').style.display = 'none';
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('bottom-cta').style.display = 'none';
+
+    const score = data.gapAnalysis.readinessScore;
+    setTimeout(() => {
+      document.getElementById('score-ring').style.strokeDashoffset = 364 - (364 * score / 100);
+    }, 100);
+    document.getElementById('score-num').textContent = score + '%';
+
+    const verdict = document.getElementById('verdict');
+    verdict.textContent = data.gapAnalysis.verdict;
+    if (score >= 70) { verdict.className = 'badge badge-green'; }
+    else if (score >= 40) { verdict.className = 'badge badge-orange'; }
+    else { verdict.className = 'badge badge-red'; }
+
+    document.getElementById('result-title').textContent = data.extractedName + "'s Resume Analysis";
+    document.getElementById('result-summary').textContent = `Scanned ${data.totalWordsScanned} words. Found ${data.foundSkills.length} skills. You match ${data.gapAnalysis.strongSkills.length} of ${data.gapAnalysis.totalRequired} top industry skills for ${data.topSector}.`;
+    document.getElementById('stat-found').textContent   = data.foundSkills.length;
+    document.getElementById('stat-missing').textContent = data.gapAnalysis.missingSkills.length;
+    document.getElementById('stat-sector').textContent  = data.topSector;
+
+    const catContainer = document.getElementById('found-by-category');
+    if (!Object.keys(data.categorizedSkills).length) {
+      catContainer.innerHTML = '<p style="color:var(--muted); font-size:0.85rem;">No recognized skills found. Try a more detailed resume.</p>';
+    } else {
+      catContainer.innerHTML = Object.entries(data.categorizedSkills).map(([cat, skills]) => `
+        <div class="category-block">
+          <div class="category-label">${cat}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.25rem;">
+            ${skills.map(s => `<span class="skill-pill found">${s}</span>`).join('')}
+          </div>
+        </div>`).join('');
+    }
+
+    document.getElementById('missing-list').innerHTML =
+      data.gapAnalysis.missingSkills.map(s => `<span class="skill-pill missing">${s}</span>`).join('') ||
+      '<span style="color:var(--green); font-size:0.88rem; font-weight:600;">✓ No critical gaps found!</span>';
+
+    document.getElementById('courses-grid').innerHTML = data.recommendedCourses.map(c => `
+      <div class="course-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
+          <span class="badge badge-blue">${c.type}</span>
+          <span style="color:var(--orange); font-size:0.82rem; font-weight:600;">⭐ ${c.rating}</span>
+        </div>
+        <h4 style="font-family:'Fraunces',serif; font-weight:700; font-size:0.95rem; margin-bottom:0.35rem; line-height:1.3;">${c.title}</h4>
+        <p style="color:var(--muted); font-size:0.78rem; margin-bottom:0.85rem;">${c.provider}</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.85rem; border-top:1px solid var(--border);">
+          <span style="font-family:'Fraunces',serif; font-weight:900; font-size:1rem; color:var(--blue);">${c.price === 0 ? 'Free' : '$' + c.price}</span>
+          <span style="color:var(--muted); font-size:0.78rem;">${c.duration}</span>
+        </div>
+      </div>`).join('');
   }</script>
 </body>
 </html>
