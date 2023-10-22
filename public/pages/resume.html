@@ -449,6 +449,12 @@
     document.getElementById('file-name').textContent = file.name;
     document.getElementById('file-size').textContent = (file.size / 1024).toFixed(1) + ' KB';
     document.getElementById('file-preview').style.display = 'flex';
+  }
+
+  function clearFile() {
+    selectedFile = null;
+    document.getElementById('file-preview').style.display = 'none';
+    document.getElementById('resume-file').value = '';
   }</script>
 </body>
 </html>
