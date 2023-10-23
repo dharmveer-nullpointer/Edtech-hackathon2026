@@ -545,6 +545,12 @@
   }
   function goToProgress() {
     if (analysisResult) window.location.href = `/progress?skill=${encodeURIComponent(analysisResult.topSector)}`;
+  }
+  function resetUpload() {
+    document.getElementById('upload-section').style.display = 'block';
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('bottom-cta').style.display = 'block';
+    clearFile();
   }</script>
 </body>
 </html>
