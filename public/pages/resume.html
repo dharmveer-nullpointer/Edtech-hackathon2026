@@ -538,6 +538,13 @@
           <span style="color:var(--muted); font-size:0.78rem;">${c.duration}</span>
         </div>
       </div>`).join('');
+  }
+
+  function goToRoadmap() {
+    if (analysisResult) window.location.href = `/roadmap?sector=${encodeURIComponent(analysisResult.topSector)}`;
+  }
+  function goToProgress() {
+    if (analysisResult) window.location.href = `/progress?skill=${encodeURIComponent(analysisResult.topSector)}`;
   }</script>
 </body>
 </html>
