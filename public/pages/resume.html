@@ -551,6 +551,15 @@
     document.getElementById('results').style.display = 'none';
     document.getElementById('bottom-cta').style.display = 'block';
     clearFile();
-  }</script>
+  }
+
+  function showError(msg) {
+    const e = document.getElementById('error-msg');
+    e.textContent = msg; e.style.display = 'block';
+  }
+  function hideError() { document.getElementById('error-msg').style.display = 'none'; }
+
+  loadTicker();
+</script>
 </body>
 </html>
