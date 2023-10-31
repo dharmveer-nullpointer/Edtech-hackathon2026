@@ -43,6 +43,9 @@
     @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .ticker-item { display: flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
     .ticker-item .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); display: inline-block; flex-shrink: 0; }
+
+    /* ─── NAV ─── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(255,255,255,0.93); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
   </style>
 </head>
 <body>
