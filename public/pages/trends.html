@@ -323,6 +323,20 @@
 
   let ty0 = 0;
   drawer.addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
-  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });</script>
+  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });
+
+  /* ─── TICKER ─── */
+  async function loadTicker() {
+    const demo = ['Machine Learning','Cloud Security','LLMOps','Data Engineering','Prompt Engineering','Zero Trust','MLOps','Smart Grid'];
+    try {
+      const res = await fetch('/api/skills?sort=-gapScore&limit=20');
+      const data = await res.json();
+      const items = (data.data||[]).map(s => `<span class="ticker-item"><span class="dot"></span>${s.name} — Gap: +${Math.round(s.gapScore||0)}pts</span>`).join('');
+      document.getElementById('ticker').innerHTML = items + items;
+    } catch {
+      const items = demo.map(n => `<span class="ticker-item"><span class="dot"></span>${n} — High Demand</span>`).join('');
+      document.getElementById('ticker').innerHTML = items + items;
+    }
+  }</script>
 </body>
 </html>
