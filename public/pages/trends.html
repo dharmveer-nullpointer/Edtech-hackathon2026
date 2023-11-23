@@ -366,6 +366,67 @@
       renderSkillsTable(skills);
       renderJobs(jobs);
     } catch(e) { console.error(e); }
+  }
+
+  function renderCharts(skills) {
+    if (dsChart) dsChart.destroy();
+    if (growthChart) growthChart.destroy();
+
+    const top = skills.slice(0, 8);
+    const labels = top.map(s => s.name.length > 14 ? s.name.slice(0,14)+'…' : s.name);
+
+    dsChart = new Chart(document.getElementById('dsChart'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Industry Demand',
+            data: top.map(s => s.demandScore),
+            backgroundColor: blueMain,
+            borderRadius: 4,
+          },
+          {
+            label: 'Education Supply',
+            data: top.map(s => s.supplyScore),
+            backgroundColor: blueLight,
+            borderRadius: 4,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: '#94A3B8', boxWidth: 12, font: { size: 11 } } }
+        },
+        scales: {
+          x: { ticks: { color: '#94A3B8', font: { size: 10 } }, grid: { color: gridColor } },
+          y: { ticks: { color: '#94A3B8' }, grid: { color: gridColor }, max: 100 }
+        }
+      }
+    });
+
+    growthChart = new Chart(document.getElementById('growthChart'), {
+      type: 'bar',
+      data: {
+        labels: top.map(s => s.name.length > 18 ? s.name.slice(0,18)+'…' : s.name),
+        datasets: [{
+          label: 'YoY Growth %',
+          data: top.map(s => s.growthRate),
+          backgroundColor: top.map(s => s.growthRate > 50 ? blueMain : accentMain),
+          borderRadius: 4,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#94A3B8', callback: v => v + '%' }, grid: { color: gridColor } },
+          y: { ticks: { color: '#94A3B8', font: { size: 11 } }, grid: { display: false } }
+        }
+      }
+    });
   }</script>
 </body>
 </html>
