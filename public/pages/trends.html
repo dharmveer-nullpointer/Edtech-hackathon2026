@@ -427,6 +427,33 @@
         }
       }
     });
+  }
+
+  function renderSkillsTable(skills) {
+    const maxDemand = Math.max(...skills.map(s => s.demandScore), 1);
+    document.getElementById('skills-table').innerHTML = skills.map(s => {
+      const gapHigh = s.gapScore > 40;
+      return `
+        <div class="skill-row">
+          <div style="flex:1.5; min-width:0;">
+            <div style="font-weight:600; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${s.name}</div>
+            <div style="color:var(--muted); font-size:0.73rem; margin-top:0.15rem;">${(s.tags||[]).slice(0,2).join(', ')}</div>
+          </div>
+          <div class="skill-bar-track">
+            <div class="skill-bar-fill" style="width:${Math.round((s.demandScore/maxDemand)*100)}%"></div>
+          </div>
+          <div style="text-align:center; min-width:48px; flex-shrink:0;">
+            <div style="font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;">Demand</div>
+            <div style="font-family:'Fraunces',serif; font-weight:900; color:var(--blue); font-size:0.9rem;">${s.demandScore}</div>
+          </div>
+          <div style="text-align:center; min-width:44px; flex-shrink:0;">
+            <div style="font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;">Gap</div>
+            <div style="font-family:'Fraunces',serif; font-weight:900; font-size:0.9rem; color:${gapHigh ? 'var(--red)' : 'var(--blue)'};">+${Math.round(s.gapScore)}</div>
+          </div>
+          <div style="font-size:0.76rem; font-weight:600; color:var(--green); min-width:44px; text-align:right; flex-shrink:0;">↑ ${s.growthRate}%</div>
+          ${s.trending ? '<span class="badge badge-blue" style="flex-shrink:0; font-size:0.62rem;">🔥 Hot</span>' : '<span style="min-width:50px;"></span>'}
+        </div>`;
+    }).join('');
   }</script>
 </body>
 </html>
