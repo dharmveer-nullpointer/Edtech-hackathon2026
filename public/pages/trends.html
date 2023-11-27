@@ -454,6 +454,22 @@
           ${s.trending ? '<span class="badge badge-blue" style="flex-shrink:0; font-size:0.62rem;">🔥 Hot</span>' : '<span style="min-width:50px;"></span>'}
         </div>`;
     }).join('');
-  }</script>
+  }
+
+  function renderJobs(jobs) {
+    document.getElementById('jobs-list').innerHTML = (jobs||[]).slice(0,6).map(j => `
+      <div class="job-row">
+        <div style="font-weight:600; font-size:0.88rem; margin-bottom:0.2rem; line-height:1.3;">${j.title}</div>
+        <div style="color:var(--muted); font-size:0.78rem; margin-bottom:0.4rem;">${j.company||'Various'} · ${j.experience}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="color:var(--blue); font-family:'Fraunces',serif; font-weight:700; font-size:0.88rem;">${j.openings} openings</span>
+          ${j.avgSalary ? `<span style="color:var(--muted); font-size:0.78rem;">$${(j.avgSalary/1000).toFixed(0)}k avg</span>` : ''}
+        </div>
+      </div>`).join('') || '<p style="color:var(--muted); font-size:0.85rem;">No jobs found.</p>';
+  }
+
+  loadTicker();
+  loadSector('AI/ML', document.querySelector('.sector-tab'));
+</script>
 </body>
 </html>
