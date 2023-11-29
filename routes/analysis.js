@@ -77,3 +77,16 @@ router.get('/summary', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+router.get('/trends/:sector', async (req, res) => {
+  try {
+    const { sector } = req.params;
+    const skills = await Skill.find({ category: sector }).sort('-demandScore');
+    const jobs   = await Job.find({ sector }).sort('-postedDate').limit(10);
+    res.json({ success: true, data: { skills, jobs } });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+module.exports = router;
