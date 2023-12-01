@@ -110,3 +110,77 @@ function categorizeSkills(skills) {
   });
   return result;
 }
+
+// POST /api/resume/analyze
+router.post('/analyze', upload.single('resume'), async (req, res) => {
+  try {
+    if (!req.file) return res.status(400).json({ success: false, error: 'No file uploaded' });
+
+    const filePath = req.file.path;
+    const text = await extractText(filePath, req.file.mimetype);
+
+    // Cleanup file
+    fs.unlinkSync(filePath);
+
+    if (!text || text.length < 50) {
+      return res.status(400).json({ success: false, error: 'Could not extract text from file. Try a different format.' });
+    }
+
+    // Extract skills
+    const foundSkills = extractSkillsFromText(text);
+    const categorized = categorizeSkills(foundSkills);
+
+    // Find most dominant sector
+    let topSector = 'AI/ML';
+    let maxCount = 0;
+    for (const [sector, skills] of Object.entries(categorized)) {
+      if (skills.length > maxCount) { maxCount = skills.length; topSector = sector; }
+    }
+
+    // Get trending skills for top sector
+    const trendingSkills = await Skill.find({ category: topSector }).sort('-demandScore').limit(15);
+    const industrySkillNames = trendingSkills.map(s => s.name);
+
+    // Gap analysis
+    const foundLower = foundSkills.map(s => s.toLowerCase());
+    const missingSkills = industrySkillNames.filter(s => !foundLower.includes(s.toLowerCase()));
+    const strongSkills = industrySkillNames.filter(s => foundLower.includes(s.toLowerCase()));
+
+    // Readiness score
+    const readinessScore = industrySkillNames.length > 0
+      ? Math.round((strongSkills.length / industrySkillNames.length) * 100)
+      : 0;
+
+    // Recommend courses
+    const recommendedCourses = await Course.find({
+      $or: [{ skills: { $in: missingSkills } }, { sector: topSector }]
+    }).sort('-relevanceScore').limit(6);
+
+    // Extract name from text (simple heuristic - first line)
+    const lines = text.split('\n').filter(l => l.trim().length > 0);
+    const possibleName = lines[0]?.trim()?.split(' ').slice(0, 3).join(' ') || 'Candidate';
+
+    res.json({
+      success: true,
+      data: {
+        extractedName: possibleName,
+        totalWordsScanned: text.split(' ').length,
+        foundSkills,
+        categorizedSkills: categorized,
+        topSector,
+        gapAnalysis: {
+          strongSkills,
+          missingSkills,
+          readinessScore,
+          verdict: readinessScore >= 70 ? 'Job Ready' : readinessScore >= 40 ? 'Partially Ready' : 'Significant Gap',
+          totalRequired: industrySkillNames.length
+        },
+        recommendedCourses
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+module.exports = router;
