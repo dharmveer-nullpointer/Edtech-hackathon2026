@@ -86,3 +86,27 @@ function extractSkillsFromText(text) {
   });
   return [...new Set(found)];
 }
+
+// Categorize found skills
+function categorizeSkills(skills) {
+  const categories = {
+    'AI/ML': ['Machine learning','Deep learning','Tensorflow','Pytorch','Keras','Scikit-learn','Nlp','Natural language processing','Computer vision','Neural network','Cnn','Rnn','Transformer','Bert','Gpt','Llm','Large language model','Mlops','Feature engineering','Prompt engineering','Opencv','Yolo','Hugging face','Langchain'],
+    'Data Science': ['Python','R','Sql','Pandas','Numpy','Matplotlib','Seaborn','Jupyter','Tableau','Power bi','Apache spark','Hadoop','Kafka','Airflow','Dbt','Data engineering','Etl','Data pipeline','Statistics','Analytics'],
+    'Cybersecurity': ['Cybersecurity','Penetration testing','Ethical hacking','Nmap','Metasploit','Wireshark','Siem','Soc','Zero trust','Cloud security','Network security','Threat intelligence','Incident response','Cryptography','Firewalls','Kali linux'],
+    'Cloud': ['Aws','Azure','Gcp','Google cloud','Docker','Kubernetes','Terraform','Ansible','Jenkins','Ci/cd','Devops','Serverless','Lambda','Ec2','S3','Infrastructure as code','Helm','Istio','Microservices'],
+    'Green Energy': ['Solar','Wind energy','Renewable energy','Pvyst','Energy storage','Smart grid','Carbon footprint','Sustainability','Autocad','Matlab','Energy modeling'],
+    'Web Dev': ['Javascript','Typescript','React','Node.js','Express','Vue','Angular','Html','Css','Mongodb','Postgresql','Mysql','Graphql','Rest api','Git']
+  };
+
+  const result = {};
+  skills.forEach(skill => {
+    for (const [cat, catSkills] of Object.entries(categories)) {
+      if (catSkills.some(s => s.toLowerCase() === skill.toLowerCase())) {
+        if (!result[cat]) result[cat] = [];
+        result[cat].push(skill);
+        break;
+      }
+    }
+  });
+  return result;
+}
