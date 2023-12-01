@@ -74,3 +74,15 @@ async function extractText(filePath, mimetype) {
     return '';
   }
 }
+
+// Scan text for known skills
+function extractSkillsFromText(text) {
+  const lower = text.toLowerCase();
+  const found = [];
+  SKILL_KEYWORDS.forEach(skill => {
+    if (lower.includes(skill.toLowerCase())) {
+      found.push(skill.charAt(0).toUpperCase() + skill.slice(1));
+    }
+  });
+  return [...new Set(found)];
+}
