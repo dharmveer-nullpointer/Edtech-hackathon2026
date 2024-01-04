@@ -111,6 +111,9 @@
     /* ─── FILTER PILLS ─── */
     .filter-row { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; padding: 1.25rem 0 0; }
     .filter-divider { width: 1px; height: 20px; background: var(--border); margin: 0 0.1rem; flex-shrink: 0; }
+    .filter-btn { background: var(--white); border: 1.5px solid var(--border); color: var(--muted); padding: 0.4rem 0.9rem; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 0.78rem; font-weight: 600; border-radius: 100px; transition: all 0.15s; white-space: nowrap; }
+    .filter-btn:hover { border-color: var(--blue-muted); color: var(--blue); }
+    .filter-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
   </style>
 </head>
 <body>
