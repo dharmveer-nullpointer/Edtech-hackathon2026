@@ -165,6 +165,16 @@
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 900px) { .nav-links { display: none; } .hamburger { display: flex; } }
+    @media (max-width: 640px) {
+      :root { --nav-h: 54px; }
+      .page-hero { padding: calc(var(--nav-h) + 1.75rem) 1rem 1.75rem; }
+      .section { padding: 1.5rem 1rem; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .page-hero-inner { flex-direction: column; align-items: flex-start; }
+      .search-wrap { max-width: 100%; width: 100%; }
+      .filter-row { gap: 0.35rem; }
+    }
+    @media (max-width: 400px) { .nav-card { flex: 0 0 48vw; } }
   </style>
 </head>
 <body>
