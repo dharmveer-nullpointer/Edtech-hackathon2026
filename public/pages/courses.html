@@ -253,7 +253,24 @@
 
     <!-- Filters -->
     <div class="page-hero-inner" style="padding-top:0;">
-      
+      <div class="filter-row" id="filter-row">
+        <button class="filter-btn active" data-group="sector" data-val="" onclick="filter('sector','')">All Sectors</button>
+        <button class="filter-btn" data-group="sector" data-val="AI/ML" onclick="filter('sector','AI/ML')">🤖 AI / ML</button>
+        <button class="filter-btn" data-group="sector" data-val="Cybersecurity" onclick="filter('sector','Cybersecurity')">🔐 Cybersecurity</button>
+        <button class="filter-btn" data-group="sector" data-val="Data Science" onclick="filter('sector','Data Science')">📊 Data Science</button>
+        <button class="filter-btn" data-group="sector" data-val="Green Energy" onclick="filter('sector','Green Energy')">⚡ Green Energy</button>
+        <button class="filter-btn" data-group="sector" data-val="Cloud" onclick="filter('sector','Cloud')">☁️ Cloud</button>
+        <button class="filter-btn" data-group="sector" data-val="Web Dev" onclick="filter('sector','Web Dev')">💻 Web Dev</button>
+        <div class="filter-divider"></div>
+        <button class="filter-btn active" data-group="type" data-val="" onclick="filter('type','')">All Types</button>
+        <button class="filter-btn" data-group="type" data-val="Certification" onclick="filter('type','Certification')">Certification</button>
+        <button class="filter-btn" data-group="type" data-val="Course" onclick="filter('type','Course')">Course</button>
+        <button class="filter-btn" data-group="type" data-val="Micro-credential" onclick="filter('type','Micro-credential')">Micro-credential</button>
+        <div class="filter-divider"></div>
+        <button class="filter-btn active" data-group="price" data-val="" onclick="filter('price','')">Any Price</button>
+        <button class="filter-btn" data-group="price" data-val="free" onclick="filter('price','free')">🆓 Free</button>
+        <button class="filter-btn" data-group="price" data-val="paid" onclick="filter('price','paid')">Paid</button>
+      </div>
     </div>
   </div>
 
