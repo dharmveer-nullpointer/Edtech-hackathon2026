@@ -276,7 +276,16 @@
 
   <!-- CONTENT -->
   <div class="section">
-    
+    <div class="results-meta">
+      <p class="results-count" id="results-count">Loading...</p>
+      <select class="sort-select" id="sort-select" onchange="onSortChange()">
+        <option value="-rating">Top Rated</option>
+        <option value="-enrollments">Most Popular</option>
+        <option value="price">Price: Low → High</option>
+        <option value="-price">Price: High → Low</option>
+        <option value="title">A → Z</option>
+      </select>
+    </div>
 
     
   </div>
