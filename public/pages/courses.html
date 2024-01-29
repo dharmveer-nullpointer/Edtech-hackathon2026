@@ -346,6 +346,39 @@
   /* ─── SWIPE TO CLOSE ─── */
   let ty0 = 0;
   drawer.addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
-  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });</script>
+  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });
+
+  /* ─── COURSES LOGIC ─── */
+  let currentFilters = { sector: '', type: '', price: '' };
+  let searchQuery = '';
+  let sortBy = '-rating';
+  let debounceTimer;
+
+  const diffClass = { Beginner: 'diff-beginner', Intermediate: 'diff-intermediate', Advanced: 'diff-advanced' };
+
+  async function loadCourses() {
+    const params = new URLSearchParams();
+    if (currentFilters.sector) params.set('sector', currentFilters.sector);
+    if (currentFilters.type)   params.set('type', currentFilters.type);
+    if (currentFilters.price === 'free') params.set('maxPrice', '0');
+    if (currentFilters.price === 'paid') params.set('minPrice', '1');
+    if (searchQuery)            params.set('search', searchQuery);
+    params.set('sort', sortBy);
+    params.set('limit', '50');
+
+    try {
+      const res  = await fetch('/api/courses?' + params);
+      const data = await res.json();
+      renderCourses(data.data || []);
+    } catch(e) {
+      document.getElementById('courses-grid').innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">⚠️</div>
+          <h3>Could not load courses</h3>
+          <p style="font-size:0.88rem;">Make sure the backend is running on port 3000.</p>
+        </div>`;
+      document.getElementById('results-count').textContent = '';
+    }
+  }</script>
 </body>
 </html>
