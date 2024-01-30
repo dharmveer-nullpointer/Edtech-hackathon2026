@@ -426,6 +426,14 @@
           </div>
         </div>`;
     }).join('');
+  }
+
+  function filter(group, val) {
+    currentFilters[group] = val;
+    document.querySelectorAll(`[data-group="${group}"]`).forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.val === val);
+    });
+    loadCourses();
   }</script>
 </body>
 </html>
