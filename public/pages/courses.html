@@ -379,6 +379,53 @@
         </div>`;
       document.getElementById('results-count').textContent = '';
     }
+  }
+
+  function renderCourses(courses) {
+    const count = courses.length;
+    document.getElementById('results-count').innerHTML =
+      `<strong>${count}</strong> ${count === 1 ? 'resource' : 'resources'} found`;
+
+    if (!count) {
+      document.getElementById('courses-grid').innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">🔍</div>
+          <h3>No courses found</h3>
+          <p style="font-size:0.88rem;">Try adjusting your filters or search term.</p>
+        </div>`;
+      return;
+    }
+
+    document.getElementById('courses-grid').innerHTML = courses.map((c, i) => {
+      const isFreeCourse = c.price === 0;
+      const diffCls = diffClass[c.difficulty] || 'diff-beginner';
+      return `
+        <div class="course-card fade-up" style="animation-delay:${Math.min(i * 0.04, 0.4)}s; opacity:0;">
+          <div class="course-card-top">
+            <div style="display:flex;flex-direction:column;gap:0.35rem;">
+              <span class="badge badge-blue">${c.type || 'Course'}</span>
+              <span class="diff-badge ${diffCls}">${c.difficulty || 'Beginner'}</span>
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <div class="course-rating">⭐ ${c.rating || 4.5}/5</div>
+              ${c.enrollments ? `<div class="course-enrolled">${(c.enrollments/1000).toFixed(0)}k enrolled</div>` : ''}
+            </div>
+          </div>
+          <div class="course-card-body">
+            <h3 class="course-title">${c.title}</h3>
+            <p class="course-provider">${c.provider}</p>
+          </div>
+          <div class="course-skills">
+            ${(c.skills||[]).slice(0,4).map(s => `<span class="skill-pill">${s}</span>`).join('')}
+          </div>
+          <div class="course-footer">
+            <span class="course-price ${isFreeCourse ? 'free' : ''}">${isFreeCourse ? '🆓 Free' : '$' + c.price}</span>
+            <div class="course-meta">
+              <div class="course-duration">${c.duration || ''}</div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
   }</script>
 </body>
 </html>
