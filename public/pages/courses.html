@@ -442,6 +442,22 @@
       searchQuery = document.getElementById('search-input').value.trim();
       loadCourses();
     }, 320);
-  }</script>
+  }
+
+  function onSortChange() {
+    sortBy = document.getElementById('sort-select').value;
+    loadCourses();
+  }
+
+  const urlSector = new URLSearchParams(location.search).get('sector');
+  if (urlSector) {
+    currentFilters.sector = urlSector;
+    document.querySelectorAll('[data-group="sector"]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.val === urlSector);
+    });
+  }
+
+  loadCourses();
+</script>
 </body>
 </html>
