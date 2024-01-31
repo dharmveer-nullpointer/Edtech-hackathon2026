@@ -434,6 +434,14 @@
       btn.classList.toggle('active', btn.dataset.val === val);
     });
     loadCourses();
+  }
+
+  function onSearch() {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      searchQuery = document.getElementById('search-input').value.trim();
+      loadCourses();
+    }, 320);
   }</script>
 </body>
 </html>
