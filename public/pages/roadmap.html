@@ -205,6 +205,21 @@
       text-decoration: none; font-weight: 500;
     }
     .resource-tag:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) { .nav-links { display: none; } .hamburger { display: flex; } }
+    @media (max-width: 700px) {
+      .roadmap-header { grid-template-columns: 1fr; }
+      .info-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      :root { --nav-h: 54px; }
+      .section { padding: 2.75rem 1rem; }
+      .panel-inner { padding: 2.75rem 1rem; }
+      .timeline { padding-left: 2.25rem; }
+      .timeline-dot { left: -1.85rem; }
+    }
+    @media (max-width: 400px) { .nav-card { flex: 0 0 48vw; } }
   </style>
 </head>
 <body>
