@@ -317,7 +317,18 @@
     <div id="roadmap-content" style="display:none;">
 
       <!-- Header Card -->
-      
+      <div class="roadmap-header fade-up" style="opacity:0; animation-delay:0.05s;">
+        <div>
+          <h2 id="rm-title" style="font-size:1.65rem; font-weight:900; margin-bottom:0.5rem; line-height:1.1;"></h2>
+          <p id="rm-desc" style="color:var(--ink-soft); font-size:0.9rem; line-height:1.65; max-width:500px; margin-bottom:0.85rem;"></p>
+          <div id="rm-prereqs" style="display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <div id="rm-weeks" style="font-family:'Fraunces',serif; font-size:3rem; font-weight:900; color:var(--blue); line-height:1;">—</div>
+          <div style="color:var(--muted); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.75rem;">Total Weeks</div>
+          <div id="rm-difficulty-badge"></div>
+        </div>
+      </div>
 
       <!-- Info Row -->
       <div class="info-row fade-up" style="opacity:0; animation-delay:0.1s;">
