@@ -394,6 +394,7 @@
   const carousel  = document.getElementById('navCarousel');
   const dots      = document.querySelectorAll('#carouselDots span');
 
-  function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); hamburger.classList.add('open'); hamburger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }</script>
+  function openDrawer() { drawer.classList.add('open'); backdrop.classList.add('open'); hamburger.classList.add('open'); hamburger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function closeDrawer() { drawer.classList.remove('open'); backdrop.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }</script>
 </body>
 </html>
