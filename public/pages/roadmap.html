@@ -426,6 +426,28 @@
       const items = demo.map(n => `<span class="ticker-item"><span class="dot"></span>${n} — High Demand</span>`).join('');
       document.getElementById('ticker').innerHTML = items + items;
     }
+  }
+
+  /* ─── ROADMAP ─── */
+  const resourceIcons = { Video: '🎥', Article: '📖', Course: '🎓', Practice: '💻', Project: '🚀', Certification: '🏆' };
+  let currentSector = 'AI/ML';
+
+  async function loadRoadmap(sector, btn) {
+    currentSector = sector;
+    document.querySelectorAll('.sector-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('roadmap-content').style.display = 'none';
+    document.getElementById('loading').style.display = 'flex';
+
+    try {
+      const res = await fetch('/api/roadmap/sector/' + encodeURIComponent(sector));
+      const data = await res.json();
+      document.getElementById('loading').style.display = 'none';
+      if (data.success) renderRoadmap(data.data);
+    } catch(e) {
+      document.getElementById('loading').style.display = 'none';
+      console.error(e);
+    }
   }</script>
 </body>
 </html>
