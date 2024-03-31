@@ -501,6 +501,21 @@
           </div>` : ''}
         </div>
       </div>`).join('');
-  }</script>
+  }
+
+  // URL param support
+  const params = new URLSearchParams(window.location.search);
+  const sectorParam = params.get('sector');
+  if (sectorParam) {
+    const tab = [...document.querySelectorAll('.sector-tab')].find(b =>
+      b.textContent.includes(sectorParam.replace('/', '').split(' ')[0])
+    );
+    loadRoadmap(sectorParam, tab || document.querySelector('.sector-tab'));
+  } else {
+    loadRoadmap('AI/ML', document.querySelector('.sector-tab'));
+  }
+
+  loadTicker();
+</script>
 </body>
 </html>
