@@ -20,3 +20,24 @@ router.get('/', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// POST recommend courses for missing skills
+router.post('/recommend', async (req, res) => {
+  try {
+    const { missingSkills, sector } = req.body;
+    if (!missingSkills || missingSkills.length === 0) {
+      return res.status(400).json({ success: false, error: 'Missing skills required' });
+    }
+
+    const courses = await Course.find({
+      $or: [
+        { skills: { $in: missingSkills } },
+        { sector: sector }
+      ]
+    }).sort('-relevanceScore -rating').limit(10);
+
+    res.json({ success: true, count: courses.length, data: courses });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
