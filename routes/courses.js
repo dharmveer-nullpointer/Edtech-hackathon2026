@@ -41,3 +41,16 @@ router.post('/recommend', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// POST create course
+router.post('/', async (req, res) => {
+  try {
+    const course = new Course(req.body);
+    await course.save();
+    res.status(201).json({ success: true, data: course });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
+
+module.exports = router;
