@@ -127,3 +127,27 @@ router.get('/', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// GET roadmap by skill name (from DB or templates)
+router.get('/:skillName', async (req, res) => {
+  try {
+    const { skillName } = req.params;
+
+    // Check DB first
+    let roadmap = await Roadmap.findOne({ skillName: { $regex: new RegExp(skillName, 'i') } });
+
+    // Fallback to templates
+    if (!roadmap) {
+      const template = Object.values(ROADMAP_TEMPLATES).find(t =>
+        t.skillName.toLowerCase().includes(skillName.toLowerCase()) ||
+        skillName.toLowerCase().includes(t.sector.toLowerCase())
+      );
+      if (template) return res.json({ success: true, data: template, source: 'template' });
+      return res.status(404).json({ success: false, error: 'Roadmap not found' });
+    }
+
+    res.json({ success: true, data: roadmap, source: 'database' });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
