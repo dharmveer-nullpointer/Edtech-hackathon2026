@@ -151,3 +151,25 @@ router.get('/:skillName', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// GET roadmap by sector
+router.get('/sector/:sector', async (req, res) => {
+  try {
+    const { sector } = req.params;
+
+    // Check templates first by sector
+    const template = ROADMAP_TEMPLATES[sector] || Object.values(ROADMAP_TEMPLATES).find(t =>
+      t.sector.toLowerCase() === sector.toLowerCase()
+    );
+    if (template) return res.json({ success: true, data: template });
+
+    const roadmap = await Roadmap.findOne({ sector: { $regex: new RegExp(sector, 'i') } });
+    if (!roadmap) return res.status(404).json({ success: false, error: 'Roadmap not found for sector' });
+
+    res.json({ success: true, data: roadmap });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+module.exports = router;
