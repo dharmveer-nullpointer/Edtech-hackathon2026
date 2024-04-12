@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Take You Forward — Analyze Your Gap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #EBF4FF;
+      --sky-mid: #D4E9FF;
+      --blue: #2563EB;
+      --blue-light: #DBEAFE;
+      --blue-muted: #93C5FD;
+      --green: #059669;
+      --green-light: #D1FAE5;
+      --red: #DC2626;
+      --red-light: #FEE2E2;
+      --amber: #D97706;
+      --amber-light: #FEF3C7;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #94A3B8;
+      --border: #E2EAF4;
+      --white: #FFFFFF;
+      --panel: #F8FAFD;
+      --accent: #0EA5E9;
+      --nav-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo"><span class="logo-dot"></span>Take You Forward</a>
+    
+    
+  </div>
+</nav>
+
+<!-- ─── BACKDROP ─── -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!-- ─── MOBILE BOTTOM DRAWER ─── -->
+<div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer-handle"></div>
+  
+  <div class="nav-carousel-section">
+    <p class="nav-carousel-label">Navigate</p>
+    
+    
+  </div>
+  <div class="drawer-cta">
+    <a href="/analyze"><span>Start Free Analysis</span><span>→</span></a>
+  </div>
+</div>
+
+<!-- ─── PAGE ─── -->
+<div id="page">
+
+  <!-- HERO HEADER -->
+  <div class="page-hero">
+    
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="section">
+
+    <!-- STEP INDICATOR -->
+    
+
+    <!-- ══ FORM SECTION ══ -->
+    <div id="form-section">
+      
+
+      
+
+      
+
+      <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <button onclick="runAnalysis()" class="btn-primary-lg">Analyze My Skill Gap →</button>
+        
+      </div>
+      <p id="error-msg" style="color:var(--red); font-size:0.85rem; margin-top:0.65rem; display:none; background:var(--red-light); padding:0.6rem 0.9rem; border-radius:8px; border:1px solid #FCA5A5;"></p>
+    </div>
+
+    <!-- ══ RESULTS SECTION ══ -->
+    <div id="results" style="display:none;">
+
+      <div class="score-card fade-up">
+        <div style="text-align:center;">
+          <svg width="150" height="150" viewBox="0 0 160 160" style="display:block;">
+            <circle cx="80" cy="80" r="65" fill="none" stroke="var(--border)" stroke-width="9"/>
+            <circle id="score-ring" cx="80" cy="80" r="65" fill="none" stroke="var(--blue)" stroke-width="9"
+              stroke-dasharray="408" stroke-dashoffset="408" stroke-linecap="round"
+              transform="rotate(-90 80 80)" class="progress-ring"/>
+            <text x="80" y="74" text-anchor="middle" fill="var(--ink)" font-family="Fraunces, serif" font-size="30" font-weight="900" id="score-text">0%</text>
+            <text x="80" y="95" text-anchor="middle" fill="#94A3B8" font-family="Outfit, sans-serif" font-size="10" font-weight="600" letter-spacing="1">READINESS</text>
+          </svg>
+        </div>
+        <div>
+          <div id="verdict-badge" class="badge badge-blue" style="margin-bottom:0.85rem; font-size:0.85rem; padding:0.35rem 1rem;">—</div>
+          <h2 id="result-name" style="font-size:clamp(1.4rem,3vw,1.9rem); font-weight:900; margin-bottom:0.4rem;"></h2>
+          <p id="result-desc" style="color:var(--ink-soft); line-height:1.6; font-size:0.9rem; max-width:480px;"></p>
+          
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <h3 style="font-weight:700; font-size:1rem; margin-bottom:0.85rem; display:flex; align-items:center; gap:0.5rem;">
+          <span style="font-size:1.1rem;">📋</span> Industry Required Skills for <span id="sector-label" style="color:var(--blue); margin-left:0.25rem;"></span>
+        </h3>
+        <div id="all-industry-skills" style="display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
+      </div>
+
+      
+
+      
+
+      <div>
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem;">
+          <span style="font-size:1.2rem;">📚</span>
+          <h3 style="font-size:clamp(1.1rem,3vw,1.4rem); font-weight:900;">Recommended Courses to Close Your Gaps</h3>
+        </div>
+        <div class="courses-grid" id="courses-grid"></div>
+      </div>
+
+    </div><!-- /results -->
+  </div><!-- /section -->
+</div><!-- /page -->
+
+<script>
+  /* ─── DRAWER ─── */
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('mobileDrawer');
+  const backdrop  = document.getElementById('navBackdrop');
+  const closeBtn  = document.getElementById('drawerClose');
+  const carousel  = document.getElementById('navCarousel');
+  const dots      = document.querySelectorAll('#carouselDots span');
+
+  const openDrawer  = () => { drawer.classList.add('open'); backdrop.classList.add('open'); hamburger.classList.add('open'); hamburger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; };
+  const closeDrawer = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; };
+
+  hamburger.addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());</script>
+</body>
+</html>
