@@ -436,6 +436,27 @@
   /* ─── SWIPE TO CLOSE ─── */
   let ty0 = 0;
   drawer.addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
-  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });</script>
+  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });
+
+  /* ─── ANALYZER LOGIC ─── */
+  let selectedSkills = new Set();
+
+  const sectorSkills = {
+    'AI/ML': ['Python','TensorFlow','PyTorch','Machine Learning','Deep Learning','NLP','Computer Vision','Prompt Engineering','MLOps','Statistics','Large Language Models','Scikit-learn','Jupyter','Keras','OpenCV','Feature Engineering','Pandas','NumPy'],
+    'Cybersecurity': ['Network Security','Linux','Python','SIEM & SOC','Penetration Testing','Cloud Security','Zero Trust Security','Threat Intelligence','Incident Response','Cryptography','Firewalls','Kali Linux','Nmap','Wireshark','Risk Assessment'],
+    'Data Science': ['Python','SQL','Tableau','Power BI','Apache Spark','Data Engineering','Statistics','Machine Learning','R','Pandas','NumPy','ETL','Airflow','Kafka','Feature Engineering','Real-time Analytics','Business Intelligence'],
+    'Green Energy': ['Solar PV Design','Energy Storage Systems','Smart Grid Technology','Carbon Footprint Analysis','AutoCAD','MATLAB','Wind Energy Engineering','Energy Modeling','Project Management','PVsyst','Sustainability'],
+    'Cloud': ['AWS','Azure','GCP','Docker','Kubernetes','Terraform','Infrastructure as Code','Serverless Computing','CI/CD','Linux','Python','Networking','Ansible','Helm','Cloud Security'],
+    'Web Dev': ['JavaScript','React','Node.js','HTML/CSS','TypeScript','REST APIs','SQL','Git','MongoDB','GraphQL','Docker','Express.js','Vue.js','PostgreSQL','Redis']
+  };
+
+  function setStep(n) {
+    [1,2,3].forEach(i => {
+      const el = document.getElementById('step'+i);
+      el.classList.remove('active','done');
+      if (i < n) el.classList.add('done');
+      else if (i === n) el.classList.add('active');
+    });
+  }</script>
 </body>
 </html>
