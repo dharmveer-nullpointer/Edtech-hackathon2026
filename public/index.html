@@ -471,6 +471,17 @@
     document.getElementById('skills-section').style.display = 'block';
     renderSkillTags(sector);
     setStep(2);
+  }
+
+  function renderSkillTags(sector) {
+    const skills = sectorSkills[sector] || [];
+    const container = document.getElementById('skill-tags');
+    container.innerHTML = skills.map(s =>
+      `<span class="skill-tag" data-skill="${s}" onclick="toggleSkill(this,'${s.replace(/'/g,"\\'")}')">
+        ${s}
+      </span>`
+    ).join('');
+    updateCount();
   }</script>
 </body>
 </html>
