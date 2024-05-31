@@ -457,6 +457,20 @@
       if (i < n) el.classList.add('done');
       else if (i === n) el.classList.add('active');
     });
+  }
+
+  function onSectorChange() {
+    const sector = document.getElementById('sector').value;
+    selectedSkills.clear();
+    if (!sector) {
+      document.getElementById('skills-section').style.display = 'none';
+      document.getElementById('no-sector-msg').style.display = 'flex';
+      setStep(1); return;
+    }
+    document.getElementById('no-sector-msg').style.display = 'none';
+    document.getElementById('skills-section').style.display = 'block';
+    renderSkillTags(sector);
+    setStep(2);
   }</script>
 </body>
 </html>
