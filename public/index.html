@@ -509,6 +509,10 @@
     container.appendChild(tag);
     input.value = '';
     updateCount();
-  }</script>
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('custom-skill')?.addEventListener('keydown', e => { if (e.key === 'Enter') addCustomSkill(); });
+  });</script>
 </body>
 </html>
