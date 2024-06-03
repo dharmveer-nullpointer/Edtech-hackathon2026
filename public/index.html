@@ -513,6 +513,37 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('custom-skill')?.addEventListener('keydown', e => { if (e.key === 'Enter') addCustomSkill(); });
-  });</script>
+  });
+
+  async function runAnalysis() {
+    const sector = document.getElementById('sector').value;
+    if (!sector) { showError('Please select a target sector first.'); return; }
+    hideError();
+    document.getElementById('loading-indicator').style.display = 'flex';
+    document.querySelector('button[onclick="runAnalysis()"]').disabled = true;
+
+    const payload = {
+      currentSkills: [...selectedSkills],
+      targetSector: sector,
+      targetRole: document.getElementById('role').value
+    };
+
+    try {
+      const res = await fetch('/api/analysis/gap', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById('loading-indicator').style.display = 'none';
+      document.querySelector('button[onclick="runAnalysis()"]').disabled = false;
+      if (data.success) renderResults(data.data);
+      else showError(data.error || 'Analysis failed. Please try again.');
+    } catch(e) {
+      document.getElementById('loading-indicator').style.display = 'none';
+      document.querySelector('button[onclick="runAnalysis()"]').disabled = false;
+      showError('Cannot connect to server. Make sure backend is running on port 3000.');
+    }
+  }</script>
 </body>
 </html>
