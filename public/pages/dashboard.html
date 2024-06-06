@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Take You Forward — Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --sky: #EBF4FF;
+      --sky-mid: #D4E9FF;
+      --blue: #2563EB;
+      --blue-light: #DBEAFE;
+      --blue-muted: #93C5FD;
+      --green: #059669;
+      --green-light: #D1FAE5;
+      --red: #DC2626;
+      --red-light: #FEE2E2;
+      --amber: #D97706;
+      --amber-light: #FEF3C7;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #94A3B8;
+      --border: #E2EAF4;
+      --white: #FFFFFF;
+      --panel: #F8FAFD;
+      --accent: #0EA5E9;
+      --nav-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    .stat-change { font-size: 0.72rem; font-weight: 600; color: var(--green); }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo"><span class="logo-dot"></span>Take You Forward</a>
+    
+    
+  </div>
+</nav>
+
+<!-- ─── BACKDROP ─── -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!-- ─── MOBILE BOTTOM DRAWER ─── -->
+<div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer-handle"></div>
+  
+  <div class="nav-carousel-section">
+    <p class="nav-carousel-label">Navigate</p>
+    
+    
+  </div>
+  <div class="drawer-cta">
+    <a href="/analyze"><span>Start Free Analysis</span><span>→</span></a>
+  </div>
+</div>
+
+<!-- ─── PAGE ─── -->
+<div id="page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="section">
+
+    <!-- STAT CARDS -->
+    
+
+    <!-- CHARTS -->
+    
+
+    <!-- TRENDING + SECTOR INTEL -->
+    <div class="bottom-grid">
+      <div class="list-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h3 style="margin:0;">🔥 Trending Skills</h3>
+          <a href="/trends" style="font-size:0.78rem; color:var(--blue); text-decoration:none; font-weight:600;">View all →</a>
+        </div>
+        
+      </div>
+      <div class="list-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h3 style="margin:0;">🏭 Sector Intelligence</h3>
+          <a href="/trends" style="font-size:0.78rem; color:var(--blue); text-decoration:none; font-weight:600;">Details →</a>
+        </div>
+        
+      </div>
+    </div>
+
+  </div><!-- /section -->
+</div><!-- /page -->
+
+<script>
+  /* ─── DRAWER ─── */
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('mobileDrawer');
+  const backdrop  = document.getElementById('navBackdrop');
+  const closeBtn  = document.getElementById('drawerClose');
+  const carousel  = document.getElementById('navCarousel');
+  const dots      = document.querySelectorAll('#carouselDots span');
+
+  const openDrawer  = () => { drawer.classList.add('open'); backdrop.classList.add('open'); hamburger.classList.add('open'); hamburger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; };
+  const closeDrawer = () => { drawer.classList.remove('open'); backdrop.classList.remove('open'); hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; };
+
+  hamburger.addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());</script>
+</body>
+</html>
