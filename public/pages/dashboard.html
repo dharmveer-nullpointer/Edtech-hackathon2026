@@ -74,6 +74,8 @@
     .nav-carousel-label { padding: 0 1.25rem; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.55rem; }
     .nav-carousel { display: flex; gap: 0.5rem; overflow-x: scroll; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0.1rem 1.25rem 0.6rem 1.25rem; width: 100%; }
     .nav-carousel::-webkit-scrollbar { display: none; }
+    .nav-card { flex: 0 0 38vw; min-width: 0; max-width: 160px; scroll-snap-align: start; background: var(--panel); border: 1.5px solid var(--border); border-radius: 12px; padding: 0.8rem 0.75rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.35rem; transition: border-color 0.15s, background 0.15s; }
+    .nav-card:active { border-color: var(--blue); background: var(--blue-light); }
     .stat-change { font-size: 0.72rem; font-weight: 600; color: var(--green); }
   </style>
 </head>
