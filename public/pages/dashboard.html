@@ -106,6 +106,7 @@
     /* ─── LIVE PULSE ─── */
     .live-pill { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--green-light); color: var(--green); padding: 0.28rem 0.75rem; border-radius: 100px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; }
     .pulse { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 1.8s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.5; transform:scale(1.4); } }
     .stat-change { font-size: 0.72rem; font-weight: 600; color: var(--green); }
   </style>
 </head>
