@@ -142,6 +142,10 @@
 
     /* ─── ANIMATIONS ─── */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeUp 0.5s ease forwards; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) { .nav-links { display: none; } .hamburger { display: flex; } .charts-grid { grid-template-columns: 1fr; } .bottom-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
