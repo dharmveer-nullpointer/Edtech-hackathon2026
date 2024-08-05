@@ -332,6 +332,21 @@
   /* ─── SWIPE TO CLOSE ─── */
   let ty0 = 0;
   drawer.addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
-  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });</script>
+  drawer.addEventListener('touchend', e => { if (e.changedTouches[0].clientY - ty0 > 50) closeDrawer(); }, { passive: true });
+
+  /* ─── CHART.JS DEFAULTS ─── */
+  Chart.defaults.color = '#94A3B8';
+  Chart.defaults.borderColor = '#E2EAF4';
+  Chart.defaults.font.family = "'Outfit', sans-serif";
+
+  /* ─── COUNT-UP ─── */
+  function animateNum(id, target) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (isNaN(target)) { el.textContent = target; return; }
+    let s = null;
+    const step = ts => { if (!s) s = ts; const p = Math.min((ts-s)/1000,1); el.textContent = Math.round(p*target); if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }</script>
 </body>
 </html>
