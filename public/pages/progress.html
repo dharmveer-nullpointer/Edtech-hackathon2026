@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Take You Forward — Skill Progress Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --sky: #EBF4FF;
+      --sky-mid: #D4E9FF;
+      --blue: #2563EB;
+      --blue-light: #DBEAFE;
+      --blue-muted: #93C5FD;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #94A3B8;
+      --border: #E2EAF4;
+      --white: #FFFFFF;
+      --panel: #F8FAFD;
+      --accent: #0EA5E9;
+      --green: #10B981;
+      --green-light: #D1FAE5;
+      --orange: #F59E0B;
+      --orange-light: #FEF3C7;
+      --nav-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo"><span class="logo-dot"></span>Take You Forward</a>
+    
+    
+  </div>
+</nav>
+
+<!-- ─── BACKDROP ─── -->
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!-- ─── MOBILE BOTTOM DRAWER ─── -->
+<div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="drawer-handle"></div>
+  
+  <div class="nav-carousel-section">
+    <p class="nav-carousel-label">Navigate</p>
+    
+    
+  </div>
+  <div class="drawer-cta">
+    <a href="/analyze"><span>Start Free Analysis</span><span>→</span></a>
+  </div>
+</div>
+
+<!-- ─── CELEBRATION TOAST ─── -->
+<div id="celebration">🎉 Keep going!</div>
+
+<!-- ─── PAGE ─── -->
+<div id="page">
+
+  <!-- TICKER -->
+  <div style="margin-top:var(--nav-h);" class="ticker">
+    <div class="ticker-inner" id="ticker"></div>
+  </div>
+
+  <!-- HERO -->
+  <div class="section" style="padding-top:4rem; padding-bottom:2.5rem;">
+    <div style="max-width:680px;">
+      <div class="badge badge-blue badge-dot fade-up delay-1" style="margin-bottom:1.25rem;">Skill Progress Tracker</div>
+      <h1 class="fade-up delay-2" style="font-size:clamp(2.2rem,6vw,4rem); font-weight:900; line-height:0.93; letter-spacing:-0.02em; margin-bottom:1.1rem;">
+        Track Your<br>Learning<br><span style="color:var(--blue);">Journey.</span>
+      </h1>
+      <p class="fade-up delay-3" style="color:var(--ink-soft); font-size:clamp(0.88rem,2vw,1rem); line-height:1.7; max-width:440px;">
+        Check off topics as you learn them. Progress is saved to the database automatically across sessions.
+      </p>
+    </div>
+  </div>
+
+  <!-- USER SETUP -->
+  <div id="user-setup" class="panel-section">
+    <div class="panel-inner" style="display:flex; justify-content:center;">
+      
+    </div>
+  </div>
+
+  <!-- TRACKER MAIN -->
+  <div id="tracker-main" style="display:none;">
+
+    <!-- Skill Tabs + User Bar -->
+    <div class="section" style="padding-top:2.5rem; padding-bottom:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:0.75rem;">
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <span style="color:var(--muted); font-size:0.84rem;">Tracking as</span>
+          <span id="display-user" style="color:var(--blue); font-weight:700; font-size:0.9rem;"></span>
+        </div>
+        <button onclick="switchUser()" class="btn-outline sm">Switch User</button>
+      </div>
+
+      <!-- Tabs -->
+      
+    </div>
+
+    <!-- Progress Overview -->
+    <div class="section" style="padding-top:1.5rem; padding-bottom:1.5rem;">
+      <div class="progress-overview">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="46" fill="none" stroke="var(--sky-mid)" stroke-width="7"/>
+          <circle id="prog-ring" cx="55" cy="55" r="46" fill="none"
+            stroke="var(--blue)" stroke-width="7"
+            stroke-dasharray="289" stroke-dashoffset="289" stroke-linecap="round"
+            transform="rotate(-90 55 55)" class="circ-prog"/>
+          <text x="55" y="51" text-anchor="middle" fill="#0F172A" font-family="Fraunces,serif" font-size="20" font-weight="900" id="prog-pct">0%</text>
+          <text x="55" y="67" text-anchor="middle" fill="#94A3B8" font-family="Outfit,sans-serif" font-size="8" letter-spacing="1">COMPLETE</text>
+        </svg>
+        <div>
+          <h2 id="skill-title" style="font-size:1.35rem; font-weight:900; margin-bottom:1rem;"></h2>
+          
+        </div>
+      </div>
+
+      <!-- Loading spinner -->
+      
+
+      <!-- Topics -->
+      <div id="topics-container"></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="section" style="padding-top:1.5rem;">
+      <div style="background:linear-gradient(135deg,var(--blue) 0%,#0284C7 100%); border-radius:22px; padding:3rem 2.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.75rem; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-80px; right:-80px; width:260px; height:260px; background:rgba(255,255,255,0.07); border-radius:50%; pointer-events:none;"></div>
+        <div style="position:relative; z-index:1;">
+          <h2 style="font-size:clamp(1.5rem,4vw,2rem); font-weight:900; color:#fff; line-height:1.05; margin-bottom:0.5rem;">Know Your Gaps,<br>Learn Smarter.</h2>
+          <p style="color:rgba(255,255,255,0.75); font-size:0.9rem;">Get a personalized skill gap report in 60 seconds.</p>
+        </div>
+        <a href="/analyze" style="position:relative;z-index:1; background:#fff; color:var(--blue); font-family:'Outfit',sans-serif; font-weight:700; padding:0.85rem 1.6rem; border-radius:10px; text-decoration:none; font-size:0.9rem; transition:all 0.2s; white-space:nowrap; display:inline-flex; align-items:center;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          Analyze My Skills →
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /tracker-main -->
+
+  <!-- FOOTER -->
+  
+
+</div><!-- #page -->
+
+<script>
+  /* ─── DRAWER ─── */
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('mobileDrawer');
+  const backdrop  = document.getElementById('navBackdrop');
+  const closeBtn  = document.getElementById('drawerClose');
+  const carousel  = document.getElementById('navCarousel');
+  const dots      = document.querySelectorAll('#carouselDots span');
+
+  function openDrawer() {
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }</script>
+</body>
+</html>
