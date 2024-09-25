@@ -168,6 +168,7 @@
 
     /* ─── CELEBRATION TOAST ─── */
     #celebration { position: fixed; top: calc(var(--nav-h) + 1rem); left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--blue); color: #fff; padding: 0.9rem 1.75rem; border-radius: 100px; font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 700; z-index: 999; display: none; text-align: center; box-shadow: 0 8px 32px rgba(37,99,235,0.3); white-space: nowrap; animation: toastIn 0.35s ease forwards; }
+    @keyframes toastIn { from { opacity:0; transform: translateX(-50%) translateY(-20px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
   </style>
 </head>
 <body>
