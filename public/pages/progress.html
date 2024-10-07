@@ -414,6 +414,20 @@
       const items = demo.map(n => `<span class="ticker-item"><span class="dot"></span>${n} — High Demand</span>`).join('');
       document.getElementById('ticker').innerHTML = items + items;
     }
+  }
+
+  /* ─── TRACKER LOGIC ─── */
+  let currentUserId = '';
+  let currentSkill = 'Machine Learning';
+
+  function startTracking() {
+    const val = document.getElementById('user-id-input').value.trim();
+    if (!val) { alert('Please enter your name or ID'); return; }
+    currentUserId = val.replace(/\s+/g,'_').toLowerCase();
+    document.getElementById('user-setup').style.display = 'none';
+    document.getElementById('tracker-main').style.display = 'block';
+    document.getElementById('display-user').textContent = val;
+    loadSkill('Machine Learning', document.querySelector('.skill-tab'));
   }</script>
 </body>
 </html>
