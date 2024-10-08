@@ -428,6 +428,12 @@
     document.getElementById('tracker-main').style.display = 'block';
     document.getElementById('display-user').textContent = val;
     loadSkill('Machine Learning', document.querySelector('.skill-tab'));
+  }
+
+  function switchUser() {
+    document.getElementById('user-setup').style.display = 'block';
+    document.getElementById('tracker-main').style.display = 'none';
+    document.getElementById('user-id-input').value = '';
   }</script>
 </body>
 </html>
