@@ -434,6 +434,24 @@
     document.getElementById('user-setup').style.display = 'block';
     document.getElementById('tracker-main').style.display = 'none';
     document.getElementById('user-id-input').value = '';
+  }
+
+  async function loadSkill(skill, btn) {
+    currentSkill = skill;
+    document.querySelectorAll('.skill-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('topics-container').innerHTML = '';
+    document.getElementById('skill-loading').style.display = 'flex';
+
+    try {
+      const res = await fetch(`/api/progress/${encodeURIComponent(currentUserId)}/${encodeURIComponent(skill)}`);
+      const data = await res.json();
+      document.getElementById('skill-loading').style.display = 'none';
+      if (data.success) renderProgress(data.data);
+    } catch(e) {
+      document.getElementById('skill-loading').style.display = 'none';
+      console.error(e);
+    }
   }</script>
 </body>
 </html>
