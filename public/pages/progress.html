@@ -452,6 +452,52 @@
       document.getElementById('skill-loading').style.display = 'none';
       console.error(e);
     }
+  }
+
+  function renderProgress(progress) {
+    const pct   = progress.percentComplete || 0;
+    const done  = progress.completedTopics || 0;
+    const total = progress.totalTopics || 0;
+
+    document.getElementById('skill-title').textContent = progress.skillName + ' Checklist';
+    document.getElementById('prog-pct').textContent = pct + '%';
+    document.getElementById('prog-ring').style.strokeDashoffset = 289 - (289 * pct / 100);
+    document.getElementById('stat-done').textContent = done;
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-remaining').textContent = total - done;
+
+    const container = document.getElementById('topics-container');
+    container.innerHTML = (progress.topics || []).map((topic, tIdx) => {
+      const topicDone  = topic.subtopics.filter(s => s.completed).length;
+      const topicTotal = topic.subtopics.length;
+      const topicPct   = topicTotal > 0 ? Math.round((topicDone / topicTotal) * 100) : 0;
+      const allDone    = topicDone === topicTotal && topicTotal > 0;
+      return `
+      <div class="topic-card fade-up ${allDone ? 'all-done' : ''}" style="animation-delay:${tIdx*0.05}s;opacity:0;">
+        <div class="topic-header" onclick="toggleTopic(${tIdx})">
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.55rem; flex-wrap:wrap;">
+              <span style="font-family:'Fraunces',serif; font-weight:700; font-size:0.98rem;">${topic.name}</span>
+              ${allDone ? '<span class="badge badge-green">✓ Done</span>' : `<span style="color:var(--muted); font-size:0.78rem;">${topicDone}/${topicTotal}</span>`}
+            </div>
+            <div class="prog-bar" style="max-width:300px;">
+              <div class="prog-fill ${allDone ? 'green' : ''}" style="width:${topicPct}%"></div>
+            </div>
+          </div>
+          <div style="color:var(--muted); font-size:0.78rem; margin-left:1rem; flex-shrink:0;" id="chevron-${tIdx}">▼</div>
+        </div>
+        <div class="topic-body" id="topic-body-${tIdx}">
+          ${topic.subtopics.map((sub, sIdx) => `
+            <div class="check-row">
+              <div class="custom-check ${sub.completed ? 'done' : ''}" id="check-${tIdx}-${sIdx}"
+                onclick="toggleSubtopic('${escHtml(topic.name)}','${escHtml(sub.name)}',${tIdx},${sIdx})"></div>
+              <span class="sub-label ${sub.completed ? 'done' : ''}" id="label-${tIdx}-${sIdx}"
+                onclick="toggleSubtopic('${escHtml(topic.name)}','${escHtml(sub.name)}',${tIdx},${sIdx})">${sub.name}</span>
+              ${sub.completedAt ? `<span style="margin-left:auto; color:var(--muted); font-size:0.72rem; flex-shrink:0;">${new Date(sub.completedAt).toLocaleDateString()}</span>` : ''}
+            </div>`).join('')}
+        </div>
+      </div>`;
+    }).join('');
   }</script>
 </body>
 </html>
