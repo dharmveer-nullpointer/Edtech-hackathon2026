@@ -498,6 +498,15 @@
         </div>
       </div>`;
     }).join('');
+  }
+
+  function escHtml(str) { return str.replace(/'/g, "\\'"); }
+
+  function toggleTopic(idx) {
+    const body = document.getElementById('topic-body-' + idx);
+    const chev = document.getElementById('chevron-' + idx);
+    const open = body.classList.toggle('open');
+    if (chev) chev.textContent = open ? '▲' : '▼';
   }</script>
 </body>
 </html>
