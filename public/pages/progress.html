@@ -507,6 +507,41 @@
     const chev = document.getElementById('chevron-' + idx);
     const open = body.classList.toggle('open');
     if (chev) chev.textContent = open ? '▲' : '▼';
+  }
+
+  async function toggleSubtopic(topicName, subtopicName, tIdx, sIdx) {
+    const checkEl = document.getElementById(`check-${tIdx}-${sIdx}`);
+    const labelEl = document.getElementById(`label-${tIdx}-${sIdx}`);
+    const newState = !checkEl.classList.contains('done');
+
+    checkEl.classList.toggle('done', newState);
+    labelEl.classList.toggle('done', newState);
+
+    try {
+      const res = await fetch(`/api/progress/${encodeURIComponent(currentUserId)}/${encodeURIComponent(currentSkill)}/toggle`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topicName, subtopicName, completed: newState })
+      });
+      const data = await res.json();
+      if (data.success) {
+        const pct   = data.data.percentComplete;
+        const done  = data.data.completedTopics;
+        const total = data.data.totalTopics;
+        document.getElementById('prog-pct').textContent = pct + '%';
+        document.getElementById('prog-ring').style.strokeDashoffset = 289 - (289 * pct / 100);
+        document.getElementById('stat-done').textContent = done;
+        document.getElementById('stat-remaining').textContent = total - done;
+        if (newState && pct > 0 && pct % 25 === 0) celebrate(`${pct}% Complete! 🎉`);
+        const prog = data.data.progress;
+        const topic = (prog?.topics || []).find(t => t.name === topicName);
+        if (topic?.completed) celebrate('Topic Complete! 🏆');
+      }
+    } catch(e) {
+      checkEl.classList.toggle('done', !newState);
+      labelEl.classList.toggle('done', !newState);
+      console.error(e);
+    }
   }</script>
 </body>
 </html>
