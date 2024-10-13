@@ -551,6 +551,21 @@
     el.style.display = 'block';
     if (celebTimer) clearTimeout(celebTimer);
     celebTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
-  }</script>
+  }
+
+  // URL param support
+  const params = new URLSearchParams(window.location.search);
+  const skillParam = params.get('skill');
+  if (skillParam) {
+    const map = { 'AI/ML': 'Machine Learning', 'Cybersecurity': 'Cybersecurity', 'Data Science': 'Data Science', 'Cloud': 'Cloud', 'Green Energy': 'Green Energy' };
+    const resolved = map[skillParam] || skillParam;
+    document.addEventListener('DOMContentLoaded', () => {
+      const tab = [...document.querySelectorAll('.skill-tab')].find(b => b.textContent.includes(resolved.split(' ')[0]));
+      if (tab) tab.click();
+    });
+  }
+
+  loadTicker();
+</script>
 </body>
 </html>
