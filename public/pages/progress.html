@@ -542,6 +542,15 @@
       labelEl.classList.toggle('done', !newState);
       console.error(e);
     }
+  }
+
+  let celebTimer = null;
+  function celebrate(msg) {
+    const el = document.getElementById('celebration');
+    el.textContent = msg;
+    el.style.display = 'block';
+    if (celebTimer) clearTimeout(celebTimer);
+    celebTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
   }</script>
 </body>
 </html>
