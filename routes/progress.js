@@ -70,3 +70,36 @@ router.get('/topics/:skillName', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// GET user progress
+router.get('/:userId/:skillName', async (req, res) => {
+  try {
+    const { userId, skillName } = req.params;
+    let progress = await Progress.findOne({ userId, skillName: { $regex: new RegExp(skillName, 'i') } });
+
+    if (!progress) {
+      // Initialize from template
+      const key = Object.keys(SKILL_TOPICS).find(k =>
+        k.toLowerCase().includes(skillName.toLowerCase()) ||
+        skillName.toLowerCase().includes(k.toLowerCase())
+      );
+      if (!key) return res.status(404).json({ success: false, error: 'Skill not found' });
+
+      const sector = { 'Machine Learning': 'AI/ML', 'Cybersecurity': 'Cybersecurity', 'Data Science': 'Data Science', 'Cloud': 'Cloud', 'Green Energy': 'Green Energy' }[key] || 'Other';
+      progress = new Progress({
+        userId,
+        skillName: key,
+        sector,
+        topics: SKILL_TOPICS[key].map(topic => ({
+          name: topic.name,
+          subtopics: topic.subtopics.map(sub => ({ name: sub, completed: false }))
+        }))
+      });
+      await progress.save();
+    }
+
+    res.json({ success: true, data: progress });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
