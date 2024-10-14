@@ -103,3 +103,41 @@ router.get('/:userId/:skillName', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// PUT toggle subtopic completion
+router.put('/:userId/:skillName/toggle', async (req, res) => {
+  try {
+    const { userId, skillName } = req.params;
+    const { topicName, subtopicName, completed } = req.body;
+
+    let progress = await Progress.findOne({ userId, skillName: { $regex: new RegExp(skillName, 'i') } });
+    if (!progress) return res.status(404).json({ success: false, error: 'Progress not found. Initialize first.' });
+
+    const topic = progress.topics.find(t => t.name === topicName);
+    if (!topic) return res.status(404).json({ success: false, error: 'Topic not found' });
+
+    const subtopic = topic.subtopics.find(s => s.name === subtopicName);
+    if (!subtopic) return res.status(404).json({ success: false, error: 'Subtopic not found' });
+
+    subtopic.completed = completed;
+    subtopic.completedAt = completed ? new Date() : null;
+
+    // Auto-complete topic if all subtopics done
+    topic.completed = topic.subtopics.every(s => s.completed);
+    topic.completedAt = topic.completed ? new Date() : null;
+
+    await progress.save();
+
+    res.json({
+      success: true,
+      data: {
+        percentComplete: progress.percentComplete,
+        completedTopics: progress.completedTopics,
+        totalTopics: progress.totalTopics,
+        progress
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
