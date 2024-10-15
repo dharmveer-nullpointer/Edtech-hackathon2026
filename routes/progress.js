@@ -141,3 +141,16 @@ router.put('/:userId/:skillName/toggle', async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
+// GET all skills progress for a user
+router.get('/summary/:userId', async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const allProgress = await Progress.find({ userId }).select('skillName sector percentComplete completedTopics totalTopics lastUpdated');
+    res.json({ success: true, data: allProgress });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+module.exports = router;
