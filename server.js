@@ -1,0 +1,49 @@
+require('dotenv').config();
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const morgan = require('morgan');
+const path = require('path');
+const fs = require('fs');
+
+const app = express();
+
+if (!fs.existsSync('uploads')) fs.mkdirSync('uploads');
+
+app.use(cors());
+app.use(morgan('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+mongoose.connect(process.env.MONGODB_URI)
+  .then(async () => {
+    console.log('✅ MongoDB Connected');
+    if (process.env.AUTO_FETCH_ON_START === 'true') {
+      const { runSkillFetch } = require('./services/skillFetcher');
+      runSkillFetch().catch(console.error);
+    }
+    if (process.env.AUTO_FETCH_SCHEDULED === 'true') {
+      const INTERVAL = parseInt(process.env.FETCH_INTERVAL_HOURS || '24') * 60 * 60 * 1000;
+      setInterval(() => { const { runSkillFetch } = require('./services/skillFetcher'); runSkillFetch().catch(console.error); }, INTERVAL);
+    }
+  })
+  .catch(err => console.error('❌ MongoDB Error:', err));
+
+// Existing routes
+app.use('/api/skills',   require('./routes/skills'));
+app.use('/api/jobs',     require('./routes/jobs'));
+app.use('/api/courses',  require('./routes/courses'));
+app.use('/api/users',    require('./routes/users'));
+app.use('/api/analysis', require('./routes/analysis'));
+app.use('/api/resume',   require('./routes/resume'));
+app.use('/api/roadmap',  require('./routes/roadmap'));
+app.use('/api/progress', require('./routes/progress'));
+app.use('/api/fetch',    require('./routes/fetch'));
+
+// ✅ NEW — Auth route
+const { router: authRouter } = require('./routes/auth');
+app.use('/api/auth', authRouter);
+
+// Pages
+app.get('/',          (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
