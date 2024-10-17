@@ -49,3 +49,5 @@ app.use('/api/auth', authRouter);
 app.get('/',          (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 app.get('/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'dashboard.html')));
 app.get('/analyze',   (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'analyze.html')));
+app.get('/courses',   (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'courses.html')));
+app.get('/trends',    (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'trends.html')));
