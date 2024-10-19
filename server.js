@@ -53,3 +53,5 @@ app.get('/courses',   (req, res) => res.sendFile(path.join(__dirname, 'public', 
 app.get('/trends',    (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'trends.html')));
 app.get('/resume',    (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'resume.html')));
 app.get('/roadmap',   (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'roadmap.html')));
+app.get('/progress',  (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'progress.html')));
+app.get('/live',      (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'live.html')));
