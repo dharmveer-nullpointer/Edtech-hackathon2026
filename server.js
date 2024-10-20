@@ -55,3 +55,6 @@ app.get('/resume',    (req, res) => res.sendFile(path.join(__dirname, 'public', 
 app.get('/roadmap',   (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'roadmap.html')));
 app.get('/progress',  (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'progress.html')));
 app.get('/live',      (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'live.html')));
+
+// ✅ NEW — Auth pages
+app.get('/login',    (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'login.html')));
