@@ -60,3 +60,10 @@ app.get('/live',      (req, res) => res.sendFile(path.join(__dirname, 'public', 
 app.get('/login',    (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'login.html')));
 app.get('/signup',   (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'signup.html')));
 app.get('/profile',  (req, res) => res.sendFile(path.join(__dirname, 'public', 'pages', 'profile.html')));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`\n🚀 SkillBridge → http://localhost:${PORT}`);
+  console.log(`🔐 Signup → http://localhost:${PORT}/signup`);
+  console.log(`🔑 Login  → http://localhost:${PORT}/login\n`);
+});
